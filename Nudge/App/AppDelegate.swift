@@ -1,7 +1,7 @@
 import Cocoa
 import ApplicationServices
 
-class AppDelegate: NSObject, NSApplicationDelegate {
+public class AppDelegate: NSObject, NSApplicationDelegate {
     private var statusBarController: StatusBarController!
     private var didSetup = false
 
@@ -25,7 +25,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         }
     }
 
-    func applicationDidFinishLaunching(_ notification: Notification) {
+    public func applicationDidFinishLaunching(_ notification: Notification) {
         setup()
     }
 
@@ -34,7 +34,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         DragSnapManager.shared.start()
     }
 
-    func applicationWillTerminate(_ notification: Notification) {
+    public func applicationWillTerminate(_ notification: Notification) {
         HotkeyManager.shared.stop()
         DragSnapManager.shared.stop()
     }

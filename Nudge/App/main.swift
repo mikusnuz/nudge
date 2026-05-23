@@ -1,6 +1,6 @@
 import Cocoa
+import Nudge
 
 let delegate = AppDelegate()
 NSApplication.shared.delegate = delegate
-delegate.setup()
 NSApplication.shared.run()

@@ -7,60 +7,71 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		03142177B2B3966F2D6E64B0 /* CustomWindowSize.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5046FD0C46C9955A78D5F954 /* CustomWindowSize.swift */; };
+		08635B2E78545D6AA297097A /* WindowManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2BE29C012FD7CBDF9229AEE6 /* WindowManager.swift */; };
 		0968FC496BBF285F867BEA81 /* HotkeyConflictTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B089E35DE8644B4625E3AF51 /* HotkeyConflictTests.swift */; };
-		0E31B07398367CC729EAB9D7 /* WindowManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2BE29C012FD7CBDF9229AEE6 /* WindowManager.swift */; };
-		2B886279A89C7DD6B7FFA646 /* FileLog.swift in Sources */ = {isa = PBXBuildFile; fileRef = B315791F0D60A8A9EACBF5AD /* FileLog.swift */; };
+		0BEBA8A1F538FB29EBFB7A01 /* SnapOverlayWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C37AB5A2D0E748A35AC93CE /* SnapOverlayWindow.swift */; };
+		15E11AD72DE26015FAFDD69C /* StatusBarController.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4BC0DF7C25F6B121DB9C7F2 /* StatusBarController.swift */; };
 		2BED5EEEB2A27DE611AF0774 /* CustomWindowSizeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4169BBD9A51BE57EC0117E1 /* CustomWindowSizeTests.swift */; };
 		31E503DAC866BD062AE7B86B /* DragSnapZoneDetectionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7B6D5547BAC8324EC7CE56B8 /* DragSnapZoneDetectionTests.swift */; };
-		54843A40C0A5530ADB2BF2BD /* UserPreferences.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FF5452511B5430A6199287E /* UserPreferences.swift */; };
+		3CF7A9E54072303FC5065EFB /* SkyLightBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 41759B043ACC1928C5D3E922 /* SkyLightBridge.swift */; };
+		436F935B6CBEC9777954646C /* KeyRecorderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9B2EE831E6AC17D70395D458 /* KeyRecorderView.swift */; };
+		47AE26B2B70AFC6B8160300C /* FileLog.swift in Sources */ = {isa = PBXBuildFile; fileRef = B315791F0D60A8A9EACBF5AD /* FileLog.swift */; };
+		4AFE9983CC24E8FEE2EE7751 /* SnapIconGenerator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3ED4F73875F9529901D0E2E0 /* SnapIconGenerator.swift */; };
+		502E48481A4DCDF83DEFFC83 /* UserPreferences.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FF5452511B5430A6199287E /* UserPreferences.swift */; };
+		51D386F4BDFB90F8631C01A4 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F43129F4E8A319BC04D07EA /* AppDelegate.swift */; };
 		5510B0B39D0CEB5E997CCBC3 /* SnapActionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 31FEE976A494EF28079ED9FF /* SnapActionTests.swift */; };
-		65A59ED455AA9AEB9683A2F1 /* StatusBarController.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4BC0DF7C25F6B121DB9C7F2 /* StatusBarController.swift */; };
+		59D606C946C14E3864DE9C05 /* SnapZone.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8ABE84E0BA0C6951989EE5D /* SnapZone.swift */; };
+		63CF0B4D6D3694E75B255874 /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08F51305CFE2C3389BB9F8E5 /* main.swift */; };
+		6AC64F39B840CE9EEBF4D0F5 /* HotkeyConflict.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0AE189D475E6B00E7189899C /* HotkeyConflict.swift */; };
+		6BDB20895B336786B5E8B7C2 /* SnapAction.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DDCAA75D7385ECAD476425C /* SnapAction.swift */; };
 		6EC4BEEA1A4A3E5003360DEC /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = DBB036BAB62057DE45BBEC7F /* Assets.xcassets */; };
-		71EC31D05E3F050EDC6214D5 /* DragSnapManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = E88D8B5EAD1EEF756D628ADF /* DragSnapManager.swift */; };
-		7A376DE43562EEBAD07755BC /* AccessibilityHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8737084F2E2A1667E9F1489 /* AccessibilityHelper.swift */; };
-		7B542C6EB6278E0047D6439E /* SnapOverlayWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C37AB5A2D0E748A35AC93CE /* SnapOverlayWindow.swift */; };
+		6FF8DB7603A1728DA96CBCC2 /* HotkeyManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = D94958E79F696A47AFE35453 /* HotkeyManager.swift */; };
+		7847EE6C7337EC90B6EF002E /* PreferencesWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = DDD4EA8C359F6394C3B78DBD /* PreferencesWindow.swift */; };
 		909BCD93AFD46C773D5E71DB /* SnapZoneTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E16D4E4EF90EFC59610EE29C /* SnapZoneTests.swift */; };
-		95D933E09487CFF3879AB788 /* SnapZone.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8ABE84E0BA0C6951989EE5D /* SnapZone.swift */; };
-		968B729F6A1F6B499476E4D8 /* KeyRecorderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9B2EE831E6AC17D70395D458 /* KeyRecorderView.swift */; };
-		A6D1403F513BB664E3C1253D /* SkyLightBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 41759B043ACC1928C5D3E922 /* SkyLightBridge.swift */; };
+		A6120088F02E7C6346539381 /* CustomWindowSize.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5046FD0C46C9955A78D5F954 /* CustomWindowSize.swift */; };
 		A7AE18332CA4DDCF4629F4F6 /* UserPreferencesCustomSizeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1D1A6E10E903BA393174DFE /* UserPreferencesCustomSizeTests.swift */; };
-		AF7E495CC449C994537F5588 /* DisplayHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3DBDE59251F0C7A9B8CD98F7 /* DisplayHelper.swift */; };
-		B7B8741FBCC74378160250DE /* SnapIconGenerator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3ED4F73875F9529901D0E2E0 /* SnapIconGenerator.swift */; };
-		DE3533CA56943B3B261376A0 /* SnapAction.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DDCAA75D7385ECAD476425C /* SnapAction.swift */; };
-		E7D19AECD271724EBF00359E /* HotkeyManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = D94958E79F696A47AFE35453 /* HotkeyManager.swift */; };
-		EDE1F68CCC40742C5FAC4879 /* HotkeyConflict.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0AE189D475E6B00E7189899C /* HotkeyConflict.swift */; };
-		EFA09A06F2C0A8B9EAADBD25 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD61E0B5184F594FAACB7628 /* AppDelegate.swift */; };
-		F6368D66B74679CC63ADEE3C /* PreferencesWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = DDD4EA8C359F6394C3B78DBD /* PreferencesWindow.swift */; };
-		FF59BC71041F091E9F5D6DE3 /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1CD03E252863E66AC5FFD93F /* main.swift */; };
+		B39DB1D91641C9375266E1E4 /* AccessibilityHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8737084F2E2A1667E9F1489 /* AccessibilityHelper.swift */; };
+		B8DE26140407B33C60BD20A5 /* DragSnapManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = E88D8B5EAD1EEF756D628ADF /* DragSnapManager.swift */; };
+		BCA54306F4A1CC64286C4DDD /* libNudgeCore.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 5C374942DEEAB7C6922F958F /* libNudgeCore.a */; };
+		DF8A7C05697D0ED667586B67 /* DisplayHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3DBDE59251F0C7A9B8CD98F7 /* DisplayHelper.swift */; };
+		EB0AB3EE8B652DEA38942B87 /* libNudgeCore.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 5C374942DEEAB7C6922F958F /* libNudgeCore.a */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
-		5F74D6327E4C2A699D52C28D /* PBXContainerItemProxy */ = {
+		3C126B911F74B34D6E911B5A /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = C28573022B4A67500B2C4905 /* Project object */;
 			proxyType = 1;
-			remoteGlobalIDString = E9E92F0A21CDCFEAB5D38D71;
-			remoteInfo = Nudge;
+			remoteGlobalIDString = CD5E936655309CF85B24775F;
+			remoteInfo = NudgeCore;
+		};
+		F1F2E743CDDA4C4198F36D1D /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = C28573022B4A67500B2C4905 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = CD5E936655309CF85B24775F;
+			remoteInfo = NudgeCore;
 		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		08F51305CFE2C3389BB9F8E5 /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = main.swift; sourceTree = "<group>"; };
 		0AE189D475E6B00E7189899C /* HotkeyConflict.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HotkeyConflict.swift; sourceTree = "<group>"; };
-		1530B006B4B46598CB828806 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
-		1CD03E252863E66AC5FFD93F /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = main.swift; sourceTree = "<group>"; };
 		1DDCAA75D7385ECAD476425C /* SnapAction.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SnapAction.swift; sourceTree = "<group>"; };
 		2BE29C012FD7CBDF9229AEE6 /* WindowManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WindowManager.swift; sourceTree = "<group>"; };
+		314EDE3EA2736500432D9C9B /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		31FEE976A494EF28079ED9FF /* SnapActionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SnapActionTests.swift; sourceTree = "<group>"; };
 		3DBDE59251F0C7A9B8CD98F7 /* DisplayHelper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DisplayHelper.swift; sourceTree = "<group>"; };
 		3ED4F73875F9529901D0E2E0 /* SnapIconGenerator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SnapIconGenerator.swift; sourceTree = "<group>"; };
 		41759B043ACC1928C5D3E922 /* SkyLightBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SkyLightBridge.swift; sourceTree = "<group>"; };
 		50361DA1FBA39934BD3333ED /* Nudge.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Nudge.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		5046FD0C46C9955A78D5F954 /* CustomWindowSize.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomWindowSize.swift; sourceTree = "<group>"; };
-		7405730654BA450CB29B76DC /* Nudge.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Nudge.entitlements; sourceTree = "<group>"; };
+		5C374942DEEAB7C6922F958F /* libNudgeCore.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = libNudgeCore.a; sourceTree = BUILT_PRODUCTS_DIR; };
 		7B6D5547BAC8324EC7CE56B8 /* DragSnapZoneDetectionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DragSnapZoneDetectionTests.swift; sourceTree = "<group>"; };
 		7C37AB5A2D0E748A35AC93CE /* SnapOverlayWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SnapOverlayWindow.swift; sourceTree = "<group>"; };
 		9B2EE831E6AC17D70395D458 /* KeyRecorderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyRecorderView.swift; sourceTree = "<group>"; };
+		9CAFF0D65479B99EE4A6F2A3 /* Nudge.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Nudge.entitlements; sourceTree = "<group>"; };
+		9F43129F4E8A319BC04D07EA /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		9FF5452511B5430A6199287E /* UserPreferences.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserPreferences.swift; sourceTree = "<group>"; };
 		B089E35DE8644B4625E3AF51 /* HotkeyConflictTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HotkeyConflictTests.swift; sourceTree = "<group>"; };
 		B1D1A6E10E903BA393174DFE /* UserPreferencesCustomSizeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserPreferencesCustomSizeTests.swift; sourceTree = "<group>"; };
@@ -75,8 +86,26 @@
 		E16D4E4EF90EFC59610EE29C /* SnapZoneTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SnapZoneTests.swift; sourceTree = "<group>"; };
 		E76839C99030AD6A563C1705 /* NudgeTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = NudgeTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		E88D8B5EAD1EEF756D628ADF /* DragSnapManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DragSnapManager.swift; sourceTree = "<group>"; };
-		FD61E0B5184F594FAACB7628 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		248BBED1681E1E431517DCC2 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				EB0AB3EE8B652DEA38942B87 /* libNudgeCore.a in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		95D00167A8420122E20D3624 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BCA54306F4A1CC64286C4DDD /* libNudgeCore.a in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
 		340B85688A3E21AFC6440EB1 /* NudgeTests */ = {
@@ -92,20 +121,10 @@
 			path = NudgeTests;
 			sourceTree = "<group>";
 		};
-		4078A7692B569383D7993033 /* App */ = {
-			isa = PBXGroup;
-			children = (
-				FD61E0B5184F594FAACB7628 /* AppDelegate.swift */,
-				1530B006B4B46598CB828806 /* Info.plist */,
-				1CD03E252863E66AC5FFD93F /* main.swift */,
-				7405730654BA450CB29B76DC /* Nudge.entitlements */,
-			);
-			path = App;
-			sourceTree = "<group>";
-		};
 		4613343236BBB2058CB58E85 /* Products */ = {
 			isa = PBXGroup;
 			children = (
+				5C374942DEEAB7C6922F958F /* libNudgeCore.a */,
 				50361DA1FBA39934BD3333ED /* Nudge.app */,
 				E76839C99030AD6A563C1705 /* NudgeTests.xctest */,
 			);
@@ -127,6 +146,7 @@
 		7986CC1FE44B0CA21C484581 = {
 			isa = PBXGroup;
 			children = (
+				954581418EC20894E58EDFD7 /* App */,
 				93311BADC21EB8AE8879A582 /* Nudge */,
 				340B85688A3E21AFC6440EB1 /* NudgeTests */,
 				4613343236BBB2058CB58E85 /* Products */,
@@ -161,13 +181,25 @@
 			isa = PBXGroup;
 			children = (
 				DBB036BAB62057DE45BBEC7F /* Assets.xcassets */,
-				4078A7692B569383D7993033 /* App */,
+				954581418EC20894E58EDFD7 /* App */,
 				9103B9516CB3EE19A31A02D5 /* Core */,
 				5A05DA238825B60CCF790556 /* Helpers */,
 				A8564AB50A7597CFC6034F0D /* Models */,
 				8D2ECE0B9702BB2B5AD19A25 /* UI */,
 			);
 			path = Nudge;
+			sourceTree = "<group>";
+		};
+		954581418EC20894E58EDFD7 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				9F43129F4E8A319BC04D07EA /* AppDelegate.swift */,
+				314EDE3EA2736500432D9C9B /* Info.plist */,
+				08F51305CFE2C3389BB9F8E5 /* main.swift */,
+				9CAFF0D65479B99EE4A6F2A3 /* Nudge.entitlements */,
+			);
+			name = App;
+			path = Nudge/App;
 			sourceTree = "<group>";
 		};
 		A8564AB50A7597CFC6034F0D /* Models */ = {
@@ -187,11 +219,12 @@
 			buildConfigurationList = F9AADD3045BE9E02B307915F /* Build configuration list for PBXNativeTarget "NudgeTests" */;
 			buildPhases = (
 				EBDD267C64C5A5D2A09124FC /* Sources */,
+				248BBED1681E1E431517DCC2 /* Frameworks */,
 			);
 			buildRules = (
 			);
 			dependencies = (
-				2F965375C473C14EE52D75A2 /* PBXTargetDependency */,
+				E2F5A9E5415EDED18225F01B /* PBXTargetDependency */,
 			);
 			name = NudgeTests;
 			packageProductDependencies = (
@@ -200,16 +233,36 @@
 			productReference = E76839C99030AD6A563C1705 /* NudgeTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
+		CD5E936655309CF85B24775F /* NudgeCore */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 77415ED92C3F4A3E18FA28B9 /* Build configuration list for PBXNativeTarget "NudgeCore" */;
+			buildPhases = (
+				EAB11DA699830641AA7A8C19 /* Sources */,
+				81802ABB5633BE15C65B2386 /* Copy Swift Objective-C Interface Header */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = NudgeCore;
+			packageProductDependencies = (
+			);
+			productName = NudgeCore;
+			productReference = 5C374942DEEAB7C6922F958F /* libNudgeCore.a */;
+			productType = "com.apple.product-type.library.static";
+		};
 		E9E92F0A21CDCFEAB5D38D71 /* Nudge */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 1E6B75B96FCBAD0CD6D8775F /* Build configuration list for PBXNativeTarget "Nudge" */;
 			buildPhases = (
 				13AF0C7C1AB344344DF84911 /* Sources */,
 				E666B6DABE52E46742E9AE2C /* Resources */,
+				95D00167A8420122E20D3624 /* Frameworks */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				496840EDCC2A47A1A520F4FD /* PBXTargetDependency */,
 			);
 			name = Nudge;
 			packageProductDependencies = (
@@ -228,6 +281,10 @@
 				LastUpgradeCheck = 1500;
 				TargetAttributes = {
 					A742DCEC817F42A1604B38E8 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Manual;
+					};
+					CD5E936655309CF85B24775F = {
 						DevelopmentTeam = "";
 						ProvisioningStyle = Manual;
 					};
@@ -253,6 +310,7 @@
 			projectRoot = "";
 			targets = (
 				E9E92F0A21CDCFEAB5D38D71 /* Nudge */,
+				CD5E936655309CF85B24775F /* NudgeCore */,
 				A742DCEC817F42A1604B38E8 /* NudgeTests */,
 			);
 		};
@@ -269,30 +327,56 @@
 		};
 /* End PBXResourcesBuildPhase section */
 
+/* Begin PBXShellScriptBuildPhase section */
+		81802ABB5633BE15C65B2386 /* Copy Swift Objective-C Interface Header */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+				"$(DERIVED_SOURCES_DIR)/$(SWIFT_OBJC_INTERFACE_HEADER_NAME)",
+			);
+			name = "Copy Swift Objective-C Interface Header";
+			outputPaths = (
+				"$(BUILT_PRODUCTS_DIR)/include/$(PRODUCT_MODULE_NAME)/$(SWIFT_OBJC_INTERFACE_HEADER_NAME)",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "ditto \"${SCRIPT_INPUT_FILE_0}\" \"${SCRIPT_OUTPUT_FILE_0}\"\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+
 /* Begin PBXSourcesBuildPhase section */
 		13AF0C7C1AB344344DF84911 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				7A376DE43562EEBAD07755BC /* AccessibilityHelper.swift in Sources */,
-				EFA09A06F2C0A8B9EAADBD25 /* AppDelegate.swift in Sources */,
-				03142177B2B3966F2D6E64B0 /* CustomWindowSize.swift in Sources */,
-				AF7E495CC449C994537F5588 /* DisplayHelper.swift in Sources */,
-				71EC31D05E3F050EDC6214D5 /* DragSnapManager.swift in Sources */,
-				2B886279A89C7DD6B7FFA646 /* FileLog.swift in Sources */,
-				EDE1F68CCC40742C5FAC4879 /* HotkeyConflict.swift in Sources */,
-				E7D19AECD271724EBF00359E /* HotkeyManager.swift in Sources */,
-				968B729F6A1F6B499476E4D8 /* KeyRecorderView.swift in Sources */,
-				F6368D66B74679CC63ADEE3C /* PreferencesWindow.swift in Sources */,
-				A6D1403F513BB664E3C1253D /* SkyLightBridge.swift in Sources */,
-				DE3533CA56943B3B261376A0 /* SnapAction.swift in Sources */,
-				B7B8741FBCC74378160250DE /* SnapIconGenerator.swift in Sources */,
-				7B542C6EB6278E0047D6439E /* SnapOverlayWindow.swift in Sources */,
-				95D933E09487CFF3879AB788 /* SnapZone.swift in Sources */,
-				65A59ED455AA9AEB9683A2F1 /* StatusBarController.swift in Sources */,
-				54843A40C0A5530ADB2BF2BD /* UserPreferences.swift in Sources */,
-				0E31B07398367CC729EAB9D7 /* WindowManager.swift in Sources */,
-				FF59BC71041F091E9F5D6DE3 /* main.swift in Sources */,
+				63CF0B4D6D3694E75B255874 /* main.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		EAB11DA699830641AA7A8C19 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B39DB1D91641C9375266E1E4 /* AccessibilityHelper.swift in Sources */,
+				51D386F4BDFB90F8631C01A4 /* AppDelegate.swift in Sources */,
+				A6120088F02E7C6346539381 /* CustomWindowSize.swift in Sources */,
+				DF8A7C05697D0ED667586B67 /* DisplayHelper.swift in Sources */,
+				B8DE26140407B33C60BD20A5 /* DragSnapManager.swift in Sources */,
+				47AE26B2B70AFC6B8160300C /* FileLog.swift in Sources */,
+				6AC64F39B840CE9EEBF4D0F5 /* HotkeyConflict.swift in Sources */,
+				6FF8DB7603A1728DA96CBCC2 /* HotkeyManager.swift in Sources */,
+				436F935B6CBEC9777954646C /* KeyRecorderView.swift in Sources */,
+				7847EE6C7337EC90B6EF002E /* PreferencesWindow.swift in Sources */,
+				3CF7A9E54072303FC5065EFB /* SkyLightBridge.swift in Sources */,
+				6BDB20895B336786B5E8B7C2 /* SnapAction.swift in Sources */,
+				4AFE9983CC24E8FEE2EE7751 /* SnapIconGenerator.swift in Sources */,
+				0BEBA8A1F538FB29EBFB7A01 /* SnapOverlayWindow.swift in Sources */,
+				59D606C946C14E3864DE9C05 /* SnapZone.swift in Sources */,
+				15E11AD72DE26015FAFDD69C /* StatusBarController.swift in Sources */,
+				502E48481A4DCDF83DEFFC83 /* UserPreferences.swift in Sources */,
+				08635B2E78545D6AA297097A /* WindowManager.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -312,14 +396,36 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
-		2F965375C473C14EE52D75A2 /* PBXTargetDependency */ = {
+		496840EDCC2A47A1A520F4FD /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			target = E9E92F0A21CDCFEAB5D38D71 /* Nudge */;
-			targetProxy = 5F74D6327E4C2A699D52C28D /* PBXContainerItemProxy */;
+			target = CD5E936655309CF85B24775F /* NudgeCore */;
+			targetProxy = 3C126B911F74B34D6E911B5A /* PBXContainerItemProxy */;
+		};
+		E2F5A9E5415EDED18225F01B /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = CD5E936655309CF85B24775F /* NudgeCore */;
+			targetProxy = F1F2E743CDDA4C4198F36D1D /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
+		0A9B170A78FDF02A44778027 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				COMBINE_HIDPI_IMAGES = YES;
+				INFOPLIST_FILE = Nudge/App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = se.local.NudgeCore;
+				PRODUCT_MODULE_NAME = Nudge;
+				PRODUCT_NAME = NudgeCore;
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+			};
+			name = Release;
+		};
 		19C4E00F58A40EC76042F1B4 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -358,8 +464,6 @@
 				COPY_PHASE_STRIP = NO;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = "";
-				ENABLE_APP_SANDBOX = NO;
-				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu11;
@@ -370,12 +474,10 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				INFOPLIST_FILE = Nudge/App/Info.plist;
 				MACOSX_DEPLOYMENT_TARGET = 11.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
-				PRODUCT_BUNDLE_IDENTIFIER = se.local.NudgeLocal;
-				PRODUCT_NAME = NudgeLocal;
+				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = macosx;
 				SWIFT_COMPILATION_MODE = wholemodule;
 				SWIFT_OPTIMIZATION_LEVEL = "-O";
@@ -386,15 +488,23 @@
 		3CA14BCD99A889C2B485A64B /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				BUNDLE_LOADER = "$(TEST_HOST)";
+				BUNDLE_LOADER = "";
 				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 					"@loader_path/../Frameworks",
 				);
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-ObjC",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = se.local.NudgeTests;
+				PRODUCT_MODULE_NAME = NudgeTests;
+				PRODUCT_NAME = NudgeTests;
 				SDKROOT = macosx;
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/NudgeLocal.app/Contents/MacOS/NudgeLocal";
+				TEST_HOST = "";
 			};
 			name = Release;
 		};
@@ -405,8 +515,15 @@
 				CODE_SIGN_ENTITLEMENTS = Nudge/App/Nudge.entitlements;
 				COMBINE_HIDPI_IMAGES = YES;
 				ENABLE_APP_SANDBOX = NO;
+				ENABLE_HARDENED_RUNTIME = YES;
 				INFOPLIST_FILE = Nudge/App/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-ObjC",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = se.local.NudgeLocal;
+				PRODUCT_NAME = NudgeLocal;
 				SDKROOT = macosx;
 			};
 			name = Debug;
@@ -414,15 +531,23 @@
 		9B97125FC056A4FAD1655EBE /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				BUNDLE_LOADER = "$(TEST_HOST)";
+				BUNDLE_LOADER = "";
 				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 					"@loader_path/../Frameworks",
 				);
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-ObjC",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = se.local.NudgeTests;
+				PRODUCT_MODULE_NAME = NudgeTests;
+				PRODUCT_NAME = NudgeTests;
 				SDKROOT = macosx;
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/NudgeLocal.app/Contents/MacOS/NudgeLocal";
+				TEST_HOST = "";
 			};
 			name = Debug;
 		};
@@ -433,8 +558,15 @@
 				CODE_SIGN_ENTITLEMENTS = Nudge/App/Nudge.entitlements;
 				COMBINE_HIDPI_IMAGES = YES;
 				ENABLE_APP_SANDBOX = NO;
+				ENABLE_HARDENED_RUNTIME = YES;
 				INFOPLIST_FILE = Nudge/App/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-ObjC",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = se.local.NudgeLocal;
+				PRODUCT_NAME = NudgeLocal;
 				SDKROOT = macosx;
 			};
 			name = Release;
@@ -477,8 +609,6 @@
 				COPY_PHASE_STRIP = NO;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				DEVELOPMENT_TEAM = "";
-				ENABLE_APP_SANDBOX = NO;
-				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu11;
@@ -495,17 +625,36 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				INFOPLIST_FILE = Nudge/App/Info.plist;
 				MACOSX_DEPLOYMENT_TARGET = 11.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
-				PRODUCT_BUNDLE_IDENTIFIER = se.local.NudgeLocal;
-				PRODUCT_NAME = NudgeLocal;
+				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = macosx;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_ENABLE_EXPLICIT_MODULES = NO;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.9;
+			};
+			name = Debug;
+		};
+		EEF767B9B46AC6A7A2BCAD12 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ARCHS = arm64;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_TESTABILITY = YES;
+				INFOPLIST_FILE = Nudge/App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = se.local.NudgeCore;
+				PRODUCT_MODULE_NAME = Nudge;
+				PRODUCT_NAME = NudgeCore;
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
 			};
 			name = Debug;
 		};
@@ -526,6 +675,15 @@
 			buildConfigurations = (
 				DEFB3318B3A4DD4757C3C56D /* Debug */,
 				19C4E00F58A40EC76042F1B4 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		77415ED92C3F4A3E18FA28B9 /* Build configuration list for PBXNativeTarget "NudgeCore" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				EEF767B9B46AC6A7A2BCAD12 /* Debug */,
+				0A9B170A78FDF02A44778027 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;

@@ -74,6 +74,7 @@ xcodebuild \
 
 mkdir -p "$PROJECT_DIR/dist"
 BUILT_APP="$DERIVED_DATA/Build/Products/Release/NudgeLocal.app"
+rm -rf "$APP_PATH"
 cp -R "$BUILT_APP" "$APP_PATH"
 
 echo "==> xcodebuild test..."
