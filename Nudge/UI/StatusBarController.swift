@@ -31,7 +31,7 @@ final class StatusBarController: NSObject, NSMenuDelegate {
     @objc private func appDidActivate(_ notification: Notification) {
         guard let app = notification.userInfo?[NSWorkspace.applicationUserInfoKey] as? NSRunningApplication,
               let bundleID = app.bundleIdentifier,
-              bundleID != "app.nudge.Nudge" else { return }
+              bundleID != "se.local.NudgeLocal" else { return }
         lastFrontAppName = app.localizedName ?? "App"
         lastFrontAppBundleID = bundleID
     }
@@ -73,10 +73,11 @@ final class StatusBarController: NSObject, NSMenuDelegate {
         addSnapItem(menu, .previousDisplay)
         menu.addItem(.separator())
 
-        // Maximize / Center / Restore
+        // Maximize / Center / Restore / Custom Size
         addSnapItem(menu, .maximize)
         addSnapItem(menu, .center)
         addSnapItem(menu, .restore)
+        addCustomSizeItem(menu)
         menu.addItem(.separator())
 
         // Accessibility permission
@@ -106,13 +107,8 @@ final class StatusBarController: NSObject, NSMenuDelegate {
             menu.addItem(.separator())
         }
 
-        // Sponsor
-        let sponsorItem = NSMenuItem(title: "Support Nudge ♥", action: #selector(openSponsor), keyEquivalent: "")
-        sponsorItem.target = self
-        menu.addItem(sponsorItem)
-
         // About / Quit
-        let aboutItem = NSMenuItem(title: "About Nudge", action: #selector(showAbout), keyEquivalent: "")
+        let aboutItem = NSMenuItem(title: "About Nudge Local", action: #selector(showAbout), keyEquivalent: "")
         aboutItem.target = self
         menu.addItem(aboutItem)
         menu.addItem(.separator())
@@ -120,6 +116,32 @@ final class StatusBarController: NSObject, NSMenuDelegate {
         let quitItem = NSMenuItem(title: "Quit", action: #selector(quit), keyEquivalent: "q")
         quitItem.target = self
         menu.addItem(quitItem)
+    }
+
+    private func addCustomSizeItem(_ menu: NSMenu) {
+        let title = "Apply Custom Size"
+        let item = NSMenuItem()
+        item.target = self
+        item.action = #selector(applyCustomSizeClicked)
+        if let hotkey = UserPreferences.shared.customSizeHotkey {
+            let shortcutText = shortcutDescription(modifiers: hotkey.modifiers, keyCode: hotkey.keyCode)
+            let attrStr = NSMutableAttributedString(string: title, attributes: [
+                .font: NSFont.systemFont(ofSize: 14)
+            ])
+            let shortcut = NSAttributedString(string: "  \(shortcutText)", attributes: [
+                .font: NSFont.systemFont(ofSize: 12, weight: .regular),
+                .foregroundColor: NSColor.secondaryLabelColor
+            ])
+            attrStr.append(shortcut)
+            item.attributedTitle = attrStr
+        } else {
+            item.title = title
+        }
+        menu.addItem(item)
+    }
+
+    @objc private func applyCustomSizeClicked() {
+        WindowManager.shared.applyCustomSize()
     }
 
     private func addSnapItem(_ menu: NSMenu, _ action: SnapAction) {
@@ -178,14 +200,10 @@ final class StatusBarController: NSObject, NSMenuDelegate {
         NSWorkspace.shared.open(URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility")!)
     }
 
-    @objc private func openSponsor() {
-        NSWorkspace.shared.open(URL(string: "https://ko-fi.com/mikusnuz")!)
-    }
-
     @objc private func showAbout() {
         let alert = NSAlert()
-        alert.messageText = "Nudge"
-        alert.informativeText = "Version 1.0.0\nA free, open-source macOS window manager.\n\nhttps://github.com/mikusnuz/nudge"
+        alert.messageText = "Nudge Local"
+        alert.informativeText = "Local privacy-hardened build of Nudge."
         alert.alertStyle = .informational
         alert.addButton(withTitle: "OK")
         NSApp.activate(ignoringOtherApps: true)

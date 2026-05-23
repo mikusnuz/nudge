@@ -7,9 +7,12 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		03142177B2B3966F2D6E64B0 /* CustomWindowSize.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5046FD0C46C9955A78D5F954 /* CustomWindowSize.swift */; };
+		0968FC496BBF285F867BEA81 /* HotkeyConflictTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B089E35DE8644B4625E3AF51 /* HotkeyConflictTests.swift */; };
 		0E31B07398367CC729EAB9D7 /* WindowManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2BE29C012FD7CBDF9229AEE6 /* WindowManager.swift */; };
+		2B886279A89C7DD6B7FFA646 /* FileLog.swift in Sources */ = {isa = PBXBuildFile; fileRef = B315791F0D60A8A9EACBF5AD /* FileLog.swift */; };
+		2BED5EEEB2A27DE611AF0774 /* CustomWindowSizeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4169BBD9A51BE57EC0117E1 /* CustomWindowSizeTests.swift */; };
 		31E503DAC866BD062AE7B86B /* DragSnapZoneDetectionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7B6D5547BAC8324EC7CE56B8 /* DragSnapZoneDetectionTests.swift */; };
-		4FB18FE439AAA08C6CD76B2E /* SkyLightBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = E4BEBD19D2F27C0A5EE4846F /* SkyLightBridge.swift */; };
 		54843A40C0A5530ADB2BF2BD /* UserPreferences.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FF5452511B5430A6199287E /* UserPreferences.swift */; };
 		5510B0B39D0CEB5E997CCBC3 /* SnapActionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 31FEE976A494EF28079ED9FF /* SnapActionTests.swift */; };
 		65A59ED455AA9AEB9683A2F1 /* StatusBarController.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4BC0DF7C25F6B121DB9C7F2 /* StatusBarController.swift */; };
@@ -17,15 +20,16 @@
 		71EC31D05E3F050EDC6214D5 /* DragSnapManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = E88D8B5EAD1EEF756D628ADF /* DragSnapManager.swift */; };
 		7A376DE43562EEBAD07755BC /* AccessibilityHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8737084F2E2A1667E9F1489 /* AccessibilityHelper.swift */; };
 		7B542C6EB6278E0047D6439E /* SnapOverlayWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C37AB5A2D0E748A35AC93CE /* SnapOverlayWindow.swift */; };
-		8F33E5DB8197918F878FF425 /* FileLog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 61655849A25B82399ADF40FB /* FileLog.swift */; };
 		909BCD93AFD46C773D5E71DB /* SnapZoneTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E16D4E4EF90EFC59610EE29C /* SnapZoneTests.swift */; };
 		95D933E09487CFF3879AB788 /* SnapZone.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8ABE84E0BA0C6951989EE5D /* SnapZone.swift */; };
 		968B729F6A1F6B499476E4D8 /* KeyRecorderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9B2EE831E6AC17D70395D458 /* KeyRecorderView.swift */; };
-		A7D6B80D3E09D0264DE6927D /* Analytics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 811D56577D6C19F75C04089C /* Analytics.swift */; };
+		A6D1403F513BB664E3C1253D /* SkyLightBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 41759B043ACC1928C5D3E922 /* SkyLightBridge.swift */; };
+		A7AE18332CA4DDCF4629F4F6 /* UserPreferencesCustomSizeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1D1A6E10E903BA393174DFE /* UserPreferencesCustomSizeTests.swift */; };
 		AF7E495CC449C994537F5588 /* DisplayHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3DBDE59251F0C7A9B8CD98F7 /* DisplayHelper.swift */; };
 		B7B8741FBCC74378160250DE /* SnapIconGenerator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3ED4F73875F9529901D0E2E0 /* SnapIconGenerator.swift */; };
 		DE3533CA56943B3B261376A0 /* SnapAction.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DDCAA75D7385ECAD476425C /* SnapAction.swift */; };
 		E7D19AECD271724EBF00359E /* HotkeyManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = D94958E79F696A47AFE35453 /* HotkeyManager.swift */; };
+		EDE1F68CCC40742C5FAC4879 /* HotkeyConflict.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0AE189D475E6B00E7189899C /* HotkeyConflict.swift */; };
 		EFA09A06F2C0A8B9EAADBD25 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD61E0B5184F594FAACB7628 /* AppDelegate.swift */; };
 		F6368D66B74679CC63ADEE3C /* PreferencesWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = DDD4EA8C359F6394C3B78DBD /* PreferencesWindow.swift */; };
 		FF59BC71041F091E9F5D6DE3 /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1CD03E252863E66AC5FFD93F /* main.swift */; };
@@ -42,6 +46,7 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		0AE189D475E6B00E7189899C /* HotkeyConflict.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HotkeyConflict.swift; sourceTree = "<group>"; };
 		1530B006B4B46598CB828806 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		1CD03E252863E66AC5FFD93F /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = main.swift; sourceTree = "<group>"; };
 		1DDCAA75D7385ECAD476425C /* SnapAction.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SnapAction.swift; sourceTree = "<group>"; };
@@ -49,14 +54,18 @@
 		31FEE976A494EF28079ED9FF /* SnapActionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SnapActionTests.swift; sourceTree = "<group>"; };
 		3DBDE59251F0C7A9B8CD98F7 /* DisplayHelper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DisplayHelper.swift; sourceTree = "<group>"; };
 		3ED4F73875F9529901D0E2E0 /* SnapIconGenerator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SnapIconGenerator.swift; sourceTree = "<group>"; };
+		41759B043ACC1928C5D3E922 /* SkyLightBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SkyLightBridge.swift; sourceTree = "<group>"; };
 		50361DA1FBA39934BD3333ED /* Nudge.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Nudge.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		61655849A25B82399ADF40FB /* FileLog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileLog.swift; sourceTree = "<group>"; };
+		5046FD0C46C9955A78D5F954 /* CustomWindowSize.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomWindowSize.swift; sourceTree = "<group>"; };
 		7405730654BA450CB29B76DC /* Nudge.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Nudge.entitlements; sourceTree = "<group>"; };
 		7B6D5547BAC8324EC7CE56B8 /* DragSnapZoneDetectionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DragSnapZoneDetectionTests.swift; sourceTree = "<group>"; };
 		7C37AB5A2D0E748A35AC93CE /* SnapOverlayWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SnapOverlayWindow.swift; sourceTree = "<group>"; };
-		811D56577D6C19F75C04089C /* Analytics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Analytics.swift; sourceTree = "<group>"; };
 		9B2EE831E6AC17D70395D458 /* KeyRecorderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyRecorderView.swift; sourceTree = "<group>"; };
 		9FF5452511B5430A6199287E /* UserPreferences.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserPreferences.swift; sourceTree = "<group>"; };
+		B089E35DE8644B4625E3AF51 /* HotkeyConflictTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HotkeyConflictTests.swift; sourceTree = "<group>"; };
+		B1D1A6E10E903BA393174DFE /* UserPreferencesCustomSizeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserPreferencesCustomSizeTests.swift; sourceTree = "<group>"; };
+		B315791F0D60A8A9EACBF5AD /* FileLog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileLog.swift; sourceTree = "<group>"; };
+		B4169BBD9A51BE57EC0117E1 /* CustomWindowSizeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomWindowSizeTests.swift; sourceTree = "<group>"; };
 		B4BC0DF7C25F6B121DB9C7F2 /* StatusBarController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusBarController.swift; sourceTree = "<group>"; };
 		B8737084F2E2A1667E9F1489 /* AccessibilityHelper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccessibilityHelper.swift; sourceTree = "<group>"; };
 		C8ABE84E0BA0C6951989EE5D /* SnapZone.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SnapZone.swift; sourceTree = "<group>"; };
@@ -64,7 +73,6 @@
 		DBB036BAB62057DE45BBEC7F /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		DDD4EA8C359F6394C3B78DBD /* PreferencesWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreferencesWindow.swift; sourceTree = "<group>"; };
 		E16D4E4EF90EFC59610EE29C /* SnapZoneTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SnapZoneTests.swift; sourceTree = "<group>"; };
-		E4BEBD19D2F27C0A5EE4846F /* SkyLightBridge.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SkyLightBridge.swift; sourceTree = "<group>"; };
 		E76839C99030AD6A563C1705 /* NudgeTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = NudgeTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		E88D8B5EAD1EEF756D628ADF /* DragSnapManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DragSnapManager.swift; sourceTree = "<group>"; };
 		FD61E0B5184F594FAACB7628 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
@@ -74,9 +82,12 @@
 		340B85688A3E21AFC6440EB1 /* NudgeTests */ = {
 			isa = PBXGroup;
 			children = (
+				B4169BBD9A51BE57EC0117E1 /* CustomWindowSizeTests.swift */,
 				7B6D5547BAC8324EC7CE56B8 /* DragSnapZoneDetectionTests.swift */,
+				B089E35DE8644B4625E3AF51 /* HotkeyConflictTests.swift */,
 				31FEE976A494EF28079ED9FF /* SnapActionTests.swift */,
 				E16D4E4EF90EFC59610EE29C /* SnapZoneTests.swift */,
+				B1D1A6E10E903BA393174DFE /* UserPreferencesCustomSizeTests.swift */,
 			);
 			path = NudgeTests;
 			sourceTree = "<group>";
@@ -105,10 +116,10 @@
 			isa = PBXGroup;
 			children = (
 				B8737084F2E2A1667E9F1489 /* AccessibilityHelper.swift */,
-				811D56577D6C19F75C04089C /* Analytics.swift */,
 				3DBDE59251F0C7A9B8CD98F7 /* DisplayHelper.swift */,
-				61655849A25B82399ADF40FB /* FileLog.swift */,
-				E4BEBD19D2F27C0A5EE4846F /* SkyLightBridge.swift */,
+				B315791F0D60A8A9EACBF5AD /* FileLog.swift */,
+				0AE189D475E6B00E7189899C /* HotkeyConflict.swift */,
+				41759B043ACC1928C5D3E922 /* SkyLightBridge.swift */,
 			);
 			path = Helpers;
 			sourceTree = "<group>";
@@ -162,6 +173,7 @@
 		A8564AB50A7597CFC6034F0D /* Models */ = {
 			isa = PBXGroup;
 			children = (
+				5046FD0C46C9955A78D5F954 /* CustomWindowSize.swift */,
 				9FF5452511B5430A6199287E /* UserPreferences.swift */,
 			);
 			path = Models;
@@ -182,6 +194,8 @@
 				2F965375C473C14EE52D75A2 /* PBXTargetDependency */,
 			);
 			name = NudgeTests;
+			packageProductDependencies = (
+			);
 			productName = NudgeTests;
 			productReference = E76839C99030AD6A563C1705 /* NudgeTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
@@ -198,6 +212,8 @@
 			dependencies = (
 			);
 			name = Nudge;
+			packageProductDependencies = (
+			);
 			productName = Nudge;
 			productReference = 50361DA1FBA39934BD3333ED /* Nudge.app */;
 			productType = "com.apple.product-type.application";
@@ -212,12 +228,12 @@
 				LastUpgradeCheck = 1500;
 				TargetAttributes = {
 					A742DCEC817F42A1604B38E8 = {
-						DevelopmentTeam = REDACTED;
+						DevelopmentTeam = "";
 						ProvisioningStyle = Manual;
 					};
 					E9E92F0A21CDCFEAB5D38D71 = {
 						ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-						DevelopmentTeam = REDACTED;
+						DevelopmentTeam = "";
 						ProvisioningStyle = Manual;
 					};
 				};
@@ -259,13 +275,16 @@
 			buildActionMask = 2147483647;
 			files = (
 				7A376DE43562EEBAD07755BC /* AccessibilityHelper.swift in Sources */,
-				A7D6B80D3E09D0264DE6927D /* Analytics.swift in Sources */,
 				EFA09A06F2C0A8B9EAADBD25 /* AppDelegate.swift in Sources */,
+				03142177B2B3966F2D6E64B0 /* CustomWindowSize.swift in Sources */,
 				AF7E495CC449C994537F5588 /* DisplayHelper.swift in Sources */,
 				71EC31D05E3F050EDC6214D5 /* DragSnapManager.swift in Sources */,
+				2B886279A89C7DD6B7FFA646 /* FileLog.swift in Sources */,
+				EDE1F68CCC40742C5FAC4879 /* HotkeyConflict.swift in Sources */,
 				E7D19AECD271724EBF00359E /* HotkeyManager.swift in Sources */,
 				968B729F6A1F6B499476E4D8 /* KeyRecorderView.swift in Sources */,
 				F6368D66B74679CC63ADEE3C /* PreferencesWindow.swift in Sources */,
+				A6D1403F513BB664E3C1253D /* SkyLightBridge.swift in Sources */,
 				DE3533CA56943B3B261376A0 /* SnapAction.swift in Sources */,
 				B7B8741FBCC74378160250DE /* SnapIconGenerator.swift in Sources */,
 				7B542C6EB6278E0047D6439E /* SnapOverlayWindow.swift in Sources */,
@@ -274,8 +293,6 @@
 				54843A40C0A5530ADB2BF2BD /* UserPreferences.swift in Sources */,
 				0E31B07398367CC729EAB9D7 /* WindowManager.swift in Sources */,
 				FF59BC71041F091E9F5D6DE3 /* main.swift in Sources */,
-				8F33E5DB8197918F878FF425 /* FileLog.swift in Sources */,
-				4FB18FE439AAA08C6CD76B2E /* SkyLightBridge.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -283,9 +300,12 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				2BED5EEEB2A27DE611AF0774 /* CustomWindowSizeTests.swift in Sources */,
 				31E503DAC866BD062AE7B86B /* DragSnapZoneDetectionTests.swift in Sources */,
+				0968FC496BBF285F867BEA81 /* HotkeyConflictTests.swift in Sources */,
 				5510B0B39D0CEB5E997CCBC3 /* SnapActionTests.swift in Sources */,
 				909BCD93AFD46C773D5E71DB /* SnapZoneTests.swift in Sources */,
+				A7AE18332CA4DDCF4629F4F6 /* UserPreferencesCustomSizeTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -333,11 +353,11 @@
 				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
-				CODE_SIGN_IDENTITY = "Developer ID Application";
+				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Manual;
 				COPY_PHASE_STRIP = NO;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
-				DEVELOPMENT_TEAM = REDACTED;
+				DEVELOPMENT_TEAM = "";
 				ENABLE_APP_SANDBOX = NO;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_NS_ASSERTIONS = NO;
@@ -354,8 +374,8 @@
 				MACOSX_DEPLOYMENT_TARGET = 11.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
-				PRODUCT_BUNDLE_IDENTIFIER = app.nudge.Nudge;
-				PRODUCT_NAME = "$(TARGET_NAME)";
+				PRODUCT_BUNDLE_IDENTIFIER = se.local.NudgeLocal;
+				PRODUCT_NAME = NudgeLocal;
 				SDKROOT = macosx;
 				SWIFT_COMPILATION_MODE = wholemodule;
 				SWIFT_OPTIMIZATION_LEVEL = "-O";
@@ -374,7 +394,7 @@
 					"@loader_path/../Frameworks",
 				);
 				SDKROOT = macosx;
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Nudge.app/Contents/MacOS/Nudge";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/NudgeLocal.app/Contents/MacOS/NudgeLocal";
 			};
 			name = Release;
 		};
@@ -386,10 +406,7 @@
 				COMBINE_HIDPI_IMAGES = YES;
 				ENABLE_APP_SANDBOX = NO;
 				INFOPLIST_FILE = Nudge/App/Info.plist;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/../Frameworks",
-				);
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
 				SDKROOT = macosx;
 			};
 			name = Debug;
@@ -405,7 +422,7 @@
 					"@loader_path/../Frameworks",
 				);
 				SDKROOT = macosx;
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Nudge.app/Contents/MacOS/Nudge";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/NudgeLocal.app/Contents/MacOS/NudgeLocal";
 			};
 			name = Debug;
 		};
@@ -417,10 +434,7 @@
 				COMBINE_HIDPI_IMAGES = YES;
 				ENABLE_APP_SANDBOX = NO;
 				INFOPLIST_FILE = Nudge/App/Info.plist;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/../Frameworks",
-				);
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
 				SDKROOT = macosx;
 			};
 			name = Release;
@@ -458,11 +472,11 @@
 				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
-				CODE_SIGN_IDENTITY = "Developer ID Application";
+				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Manual;
 				COPY_PHASE_STRIP = NO;
 				DEBUG_INFORMATION_FORMAT = dwarf;
-				DEVELOPMENT_TEAM = REDACTED;
+				DEVELOPMENT_TEAM = "";
 				ENABLE_APP_SANDBOX = NO;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
@@ -486,8 +500,8 @@
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
-				PRODUCT_BUNDLE_IDENTIFIER = app.nudge.Nudge;
-				PRODUCT_NAME = "$(TARGET_NAME)";
+				PRODUCT_BUNDLE_IDENTIFIER = se.local.NudgeLocal;
+				PRODUCT_NAME = NudgeLocal;
 				SDKROOT = macosx;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";

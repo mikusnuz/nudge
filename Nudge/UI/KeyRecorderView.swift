@@ -3,6 +3,9 @@ import Carbon
 
 final class KeyRecorderView: NSView {
     var onRecorded: ((UInt32, UInt32) -> Void)?
+    var onCleared: (() -> Void)?
+    var conflictChecker: ((UInt32, UInt32) -> String?)?
+    var showsClearWhenEmpty = true
 
     private var isRecording = false
     private var displayLabel: NSTextField!
@@ -54,6 +57,13 @@ final class KeyRecorderView: NSView {
         clearButton.isHidden = false
     }
 
+    func setUnassigned(placeholder: String = "Click to record…") {
+        currentModifiers = 0
+        currentKeyCode = 0
+        displayLabel.stringValue = placeholder
+        clearButton.isHidden = true
+    }
+
     override func mouseDown(with event: NSEvent) {
         if isRecording { stopRecording() } else { startRecording() }
     }
@@ -67,17 +77,16 @@ final class KeyRecorderView: NSView {
 
         let keyCode = UInt32(event.keyCode)
 
-        for action in SnapAction.allCases {
-            let existing = UserPreferences.shared.hotkey(for: action)
-            if existing.modifiers == modifiers && existing.keyCode == keyCode {
-                let alert = NSAlert()
-                alert.messageText = "Shortcut Conflict"
-                alert.informativeText = "This shortcut is already used by \"\(action.displayName)\"."
-                alert.alertStyle = .warning
-                alert.runModal()
-                stopRecording()
-                return
-            }
+        let conflictName = conflictChecker?(modifiers, keyCode)
+            ?? HotkeyConflict.conflictDescription(modifiers: modifiers, keyCode: keyCode)
+        if let conflictName {
+            let alert = NSAlert()
+            alert.messageText = "Shortcut Conflict"
+            alert.informativeText = "This shortcut is already used by \"\(conflictName)\"."
+            alert.alertStyle = .warning
+            alert.runModal()
+            stopRecording()
+            return
         }
 
         currentModifiers = modifiers
@@ -112,8 +121,9 @@ final class KeyRecorderView: NSView {
     @objc private func clearShortcut() {
         currentModifiers = 0
         currentKeyCode = 0
-        displayLabel.stringValue = ""
+        displayLabel.stringValue = showsClearWhenEmpty ? "" : "Click to record…"
         clearButton.isHidden = true
+        onCleared?()
     }
 
     private func carbonModifiers(from flags: NSEvent.ModifierFlags) -> UInt32 {

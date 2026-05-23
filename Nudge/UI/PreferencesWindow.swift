@@ -3,6 +3,9 @@ import ServiceManagement
 
 final class PreferencesWindow: NSWindowController {
     private var tabView: NSTabView!
+    private var customSizeWidthField: NSTextField!
+    private var customSizeHeightField: NSTextField!
+    private var customSizeRecorder: KeyRecorderView!
 
     convenience init() {
         let window = NSWindow(
@@ -10,7 +13,7 @@ final class PreferencesWindow: NSWindowController {
             styleMask: [.titled, .closable],
             backing: .buffered, defer: false
         )
-        window.title = "Nudge Preferences"
+        window.title = "Nudge Local Preferences"
         window.center()
         window.isReleasedWhenClosed = false
         self.init(window: window)
@@ -42,13 +45,18 @@ final class PreferencesWindow: NSWindowController {
         shortcutsTab.view = makeShortcutsView()
         tabView.addTabViewItem(shortcutsTab)
 
+        let customSizeTab = NSTabViewItem(identifier: "customSize")
+        customSizeTab.label = "Custom Size"
+        customSizeTab.view = makeCustomSizeView()
+        tabView.addTabViewItem(customSizeTab)
+
         window?.contentView?.addSubview(tabView)
     }
 
     private func makeGeneralView() -> NSView {
         let view = NSView(frame: NSRect(x: 0, y: 0, width: 480, height: 300))
 
-        let launchCheckbox = NSButton(checkboxWithTitle: "Launch Nudge at login", target: self, action: #selector(toggleLaunchAtLogin(_:)))
+        let launchCheckbox = NSButton(checkboxWithTitle: "Launch Nudge Local at login", target: self, action: #selector(toggleLaunchAtLogin(_:)))
         launchCheckbox.state = UserPreferences.shared.launchAtLogin ? .on : .off
         launchCheckbox.frame = NSRect(x: 20, y: 240, width: 300, height: 24)
         view.addSubview(launchCheckbox)
@@ -95,6 +103,13 @@ final class PreferencesWindow: NSWindowController {
             recorder.identifier = NSUserInterfaceItemIdentifier("recorder-\(index)")
             let hotkey = UserPreferences.shared.hotkey(for: action)
             recorder.setShortcut(modifiers: hotkey.modifiers, keyCode: hotkey.keyCode)
+            recorder.conflictChecker = { modifiers, keyCode in
+                HotkeyConflict.conflictDescription(
+                    modifiers: modifiers,
+                    keyCode: keyCode,
+                    excludingSnapAction: action
+                )
+            }
             recorder.onRecorded = { modifiers, keyCode in
                 UserPreferences.shared.setCustomHotkey(for: action, modifiers: modifiers, keyCode: keyCode)
                 HotkeyManager.shared.reloadHotkeys()
@@ -112,6 +127,104 @@ final class PreferencesWindow: NSWindowController {
 
         scrollView.documentView = contentView
         return scrollView
+    }
+
+    private func makeCustomSizeView() -> NSView {
+        let view = NSView(frame: NSRect(x: 0, y: 0, width: 480, height: 300))
+        let size = UserPreferences.shared.customWindowSize
+
+        let description = NSTextField(wrappingLabelWithString: "Resize the focused window to this size and center it on the current display.")
+        description.frame = NSRect(x: 20, y: 220, width: 440, height: 40)
+        description.font = .systemFont(ofSize: 12)
+        description.textColor = .secondaryLabelColor
+        view.addSubview(description)
+
+        let widthLabel = NSTextField(labelWithString: "Width:")
+        widthLabel.frame = NSRect(x: 20, y: 185, width: 60, height: 24)
+        view.addSubview(widthLabel)
+
+        customSizeWidthField = NSTextField(string: String(Int(size.width)))
+        customSizeWidthField.frame = NSRect(x: 90, y: 185, width: 80, height: 24)
+        customSizeWidthField.target = self
+        customSizeWidthField.action = #selector(customSizeFieldChanged(_:))
+        view.addSubview(customSizeWidthField)
+
+        let heightLabel = NSTextField(labelWithString: "Height:")
+        heightLabel.frame = NSRect(x: 190, y: 185, width: 60, height: 24)
+        view.addSubview(heightLabel)
+
+        customSizeHeightField = NSTextField(string: String(Int(size.height)))
+        customSizeHeightField.frame = NSRect(x: 260, y: 185, width: 80, height: 24)
+        customSizeHeightField.target = self
+        customSizeHeightField.action = #selector(customSizeFieldChanged(_:))
+        view.addSubview(customSizeHeightField)
+
+        let shortcutLabel = NSTextField(labelWithString: "Shortcut:")
+        shortcutLabel.frame = NSRect(x: 20, y: 145, width: 80, height: 24)
+        view.addSubview(shortcutLabel)
+
+        customSizeRecorder = KeyRecorderView(frame: NSRect(x: 110, y: 145, width: 200, height: 24))
+        customSizeRecorder.showsClearWhenEmpty = false
+        if let hotkey = UserPreferences.shared.customSizeHotkey {
+            customSizeRecorder.setShortcut(modifiers: hotkey.modifiers, keyCode: hotkey.keyCode)
+        } else {
+            customSizeRecorder.setUnassigned()
+        }
+        customSizeRecorder.conflictChecker = { modifiers, keyCode in
+            HotkeyConflict.conflictDescription(
+                modifiers: modifiers,
+                keyCode: keyCode,
+                excludingCustomSize: true
+            )
+        }
+        customSizeRecorder.onRecorded = { [weak self] modifiers, keyCode in
+            UserPreferences.shared.setCustomSizeHotkey(modifiers: modifiers, keyCode: keyCode)
+            HotkeyManager.shared.reloadHotkeys()
+            _ = self
+        }
+        customSizeRecorder.onCleared = { [weak self] in
+            UserPreferences.shared.clearCustomSizeHotkey()
+            HotkeyManager.shared.reloadHotkeys()
+            self?.customSizeRecorder.setUnassigned()
+        }
+        view.addSubview(customSizeRecorder)
+
+        let resetBtn = NSButton(title: "Reset", target: self, action: #selector(resetCustomSizeSettings))
+        resetBtn.bezelStyle = .inline
+        resetBtn.frame = NSRect(x: 320, y: 145, width: 60, height: 24)
+        view.addSubview(resetBtn)
+
+        return view
+    }
+
+    @objc private func customSizeFieldChanged(_ sender: NSTextField) {
+        let width = parseDimension(
+            customSizeWidthField.stringValue,
+            fallback: UserPreferences.shared.customWindowSize.width,
+            minimum: CustomWindowSize.minimumWidth
+        )
+        let height = parseDimension(
+            customSizeHeightField.stringValue,
+            fallback: UserPreferences.shared.customWindowSize.height,
+            minimum: CustomWindowSize.minimumHeight
+        )
+        customSizeWidthField.stringValue = String(Int(width))
+        customSizeHeightField.stringValue = String(Int(height))
+        UserPreferences.shared.customWindowSize = CustomWindowSize(width: width, height: height)
+    }
+
+    private func parseDimension(_ text: String, fallback: CGFloat, minimum: CGFloat) -> CGFloat {
+        let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard let value = Int(trimmed) else { return fallback }
+        return CGFloat(max(value, Int(minimum)))
+    }
+
+    @objc private func resetCustomSizeSettings() {
+        UserPreferences.shared.resetCustomSizeSettings()
+        customSizeWidthField.stringValue = String(Int(CustomWindowSize.defaultSize.width))
+        customSizeHeightField.stringValue = String(Int(CustomWindowSize.defaultSize.height))
+        customSizeRecorder.setUnassigned()
+        HotkeyManager.shared.reloadHotkeys()
     }
 
     @objc private func resetShortcut(_ sender: NSButton) {

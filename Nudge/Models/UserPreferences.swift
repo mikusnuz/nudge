@@ -62,4 +62,40 @@ final class UserPreferences {
         list.removeAll { $0 == bundleID }
         ignoredApps = list
     }
+
+    // MARK: - Custom Size
+
+    var customWindowSize: CustomWindowSize {
+        get {
+            guard let data = defaults.data(forKey: "customWindowSize"),
+                  let size = try? JSONDecoder().decode(CustomWindowSize.self, from: data) else {
+                return .defaultSize
+            }
+            return size
+        }
+        set {
+            guard let data = try? JSONEncoder().encode(newValue) else { return }
+            defaults.set(data, forKey: "customWindowSize")
+        }
+    }
+
+    var customSizeHotkey: (modifiers: UInt32, keyCode: UInt32)? {
+        guard let dict = defaults.dictionary(forKey: "customSizeHotkey") as? [String: UInt32],
+              let modifiers = dict["modifiers"],
+              let keyCode = dict["keyCode"] else { return nil }
+        return (modifiers, keyCode)
+    }
+
+    func setCustomSizeHotkey(modifiers: UInt32, keyCode: UInt32) {
+        defaults.set(["modifiers": modifiers, "keyCode": keyCode], forKey: "customSizeHotkey")
+    }
+
+    func clearCustomSizeHotkey() {
+        defaults.removeObject(forKey: "customSizeHotkey")
+    }
+
+    func resetCustomSizeSettings() {
+        customWindowSize = .defaultSize
+        clearCustomSizeHotkey()
+    }
 }

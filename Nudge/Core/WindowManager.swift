@@ -252,6 +252,61 @@ final class WindowManager {
         previousFrames.removeValue(forKey: windowID)
     }
 
+    // MARK: - Custom Size
+
+    func applyCustomSize() {
+        let sizeConfig = UserPreferences.shared.customWindowSize
+        guard sizeConfig.isValid else {
+            FileLog.write("applyCustomSize: invalid size \(sizeConfig.width)x\(sizeConfig.height)")
+            return
+        }
+
+        if let window = getFocusedWindow() {
+            applyCustomSizeOnAXWindow(window, size: CGSize(width: sizeConfig.width, height: sizeConfig.height))
+            return
+        }
+
+        guard let frontApp = NSWorkspace.shared.frontmostApplication else { return }
+        let pid = frontApp.processIdentifier
+        if let bundleID = frontApp.bundleIdentifier,
+           UserPreferences.shared.isAppIgnored(bundleID) {
+            return
+        }
+
+        guard let result = SkyLight.findMainWindowWithBounds(pid: pid) else { return }
+        let currentScreen = DisplayHelper.shared.currentScreen(for: result.bounds)
+        let targetNS = CustomWindowSize.centeredFrame(
+            size: CGSize(width: sizeConfig.width, height: sizeConfig.height),
+            on: currentScreen
+        )
+        let cgFrame = convertToCG(nsFrame: targetNS, screen: currentScreen)
+        let key = "\(pid)-\(result.wid)"
+        previousFrames[key] = result.bounds
+        _ = SkyLight.moveWindow(windowID: result.wid, to: cgFrame.origin)
+        let axApp = AXUIElementCreateApplication(pid)
+        var fw: AnyObject?
+        if AXUIElementCopyAttributeValue(axApp, kAXFocusedWindowAttribute as CFString, &fw) == .success,
+           let axWin = fw as! AXUIElement? {
+            setSize(of: axWin, to: cgFrame.size)
+        }
+    }
+
+    private func applyCustomSizeOnAXWindow(_ window: AXUIElement, size: CGSize) {
+        var pid: pid_t = 0
+        AXUIElementGetPid(window, &pid)
+        if let app = NSRunningApplication(processIdentifier: pid),
+           let bundleID = app.bundleIdentifier,
+           UserPreferences.shared.isAppIgnored(bundleID) {
+            return
+        }
+        guard let currentFrame = getFrame(of: window) else { return }
+        let currentScreen = DisplayHelper.shared.currentScreen(for: currentFrame)
+        let targetNS = CustomWindowSize.centeredFrame(size: size, on: currentScreen)
+        let cgFrame = convertToCG(nsFrame: targetNS, screen: currentScreen)
+        move(window: window, to: cgFrame)
+        lastSnapAction = nil
+    }
+
     // MARK: - Snap Actions
 
     func performAction(_ action: SnapAction) {
