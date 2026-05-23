@@ -18,6 +18,8 @@ Local-only, privacy-hardened variant of [Nudge](https://github.com/mikusnuz/nudg
 
 ## Build
 
+Full Xcode is required for CLI build/test; Command Line Tools alone are not enough.
+
 ```bash
 ./scripts/build-local.sh
 ```
@@ -54,7 +56,7 @@ CLI builds use ad-hoc signing (`CODE_SIGN_IDENTITY=-`) for local runs only. This
 
 ```bash
 git fetch upstream
-git merge upstream/main   # or rebase, as you prefer
+git merge upstream/master   # or rebase, as you prefer
 ```
 
 After merging, re-check that analytics, external URLs, and promo menu items were not reintroduced:

@@ -5,18 +5,19 @@ enum HotkeyConflict {
     static func conflictDescription(
         modifiers: UInt32,
         keyCode: UInt32,
+        preferences: UserPreferences = .shared,
         excludingSnapAction: SnapAction? = nil,
         excludingCustomSize: Bool = false
     ) -> String? {
         for action in SnapAction.allCases {
             if action == excludingSnapAction { continue }
-            let existing = UserPreferences.shared.hotkey(for: action)
+            let existing = preferences.hotkey(for: action)
             if existing.modifiers == modifiers && existing.keyCode == keyCode {
                 return action.displayName
             }
         }
         if !excludingCustomSize,
-           let custom = UserPreferences.shared.customSizeHotkey,
+           let custom = preferences.customSizeHotkey,
            custom.modifiers == modifiers,
            custom.keyCode == keyCode {
             return "Custom Size"

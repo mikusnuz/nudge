@@ -1,8 +1,13 @@
 import Foundation
 
 final class UserPreferences {
-    static let shared = UserPreferences()
-    private let defaults = UserDefaults.standard
+    static let shared = UserPreferences(defaults: .standard)
+
+    private let defaults: UserDefaults
+
+    init(defaults: UserDefaults) {
+        self.defaults = defaults
+    }
 
     var launchAtLogin: Bool {
         get { defaults.bool(forKey: "launchAtLogin") }

@@ -2,13 +2,15 @@ import XCTest
 @testable import Nudge
 
 final class UserPreferencesCustomSizeTests: XCTestCase {
-    private let suiteName = "NudgeLocalTests"
+    private let suiteName = "NudgeLocalTests.UserPreferences"
     private var defaults: UserDefaults!
+    private var preferences: UserPreferences!
 
     override func setUp() {
         super.setUp()
         defaults = UserDefaults(suiteName: suiteName)!
         defaults.removePersistentDomain(forName: suiteName)
+        preferences = UserPreferences(defaults: defaults)
     }
 
     override func tearDown() {
@@ -16,18 +18,37 @@ final class UserPreferencesCustomSizeTests: XCTestCase {
         super.tearDown()
     }
 
-    func testCustomSizePersistenceRoundTrip() throws {
-        let encoded = try JSONEncoder().encode(CustomWindowSize(width: 1024, height: 768))
-        defaults.set(encoded, forKey: "customWindowSize")
-        let data = try XCTUnwrap(defaults.data(forKey: "customWindowSize"))
-        let decoded = try JSONDecoder().decode(CustomWindowSize.self, from: data)
-        XCTAssertEqual(decoded.width, 1024)
-        XCTAssertEqual(decoded.height, 768)
+    func testCustomWindowSizeRoundTrip() {
+        preferences.customWindowSize = CustomWindowSize(width: 1024, height: 768)
+        let stored = preferences.customWindowSize
+        XCTAssertEqual(stored.width, 1024)
+        XCTAssertEqual(stored.height, 768)
     }
 
-    func testCustomSizeHotkeyClearing() {
-        defaults.set(["modifiers": UInt32(1), "keyCode": UInt32(2)], forKey: "customSizeHotkey")
-        defaults.removeObject(forKey: "customSizeHotkey")
-        XCTAssertNil(defaults.dictionary(forKey: "customSizeHotkey"))
+    func testCustomSizeHotkeySetClearAndReset() {
+        preferences.setCustomSizeHotkey(modifiers: 256, keyCode: 14)
+        XCTAssertEqual(preferences.customSizeHotkey?.modifiers, 256)
+        XCTAssertEqual(preferences.customSizeHotkey?.keyCode, 14)
+
+        preferences.clearCustomSizeHotkey()
+        XCTAssertNil(preferences.customSizeHotkey)
+
+        preferences.setCustomSizeHotkey(modifiers: 512, keyCode: 15)
+        preferences.resetCustomSizeSettings()
+        XCTAssertNil(preferences.customSizeHotkey)
+        XCTAssertEqual(preferences.customWindowSize.width, CustomWindowSize.defaultSize.width)
+        XCTAssertEqual(preferences.customWindowSize.height, CustomWindowSize.defaultSize.height)
+    }
+
+    func testBuiltInCustomHotkeySetAndReset() {
+        preferences.setCustomHotkey(for: .leftHalf, modifiers: 768, keyCode: 0)
+        XCTAssertEqual(preferences.hotkey(for: .leftHalf).modifiers, 768)
+        XCTAssertEqual(preferences.hotkey(for: .leftHalf).keyCode, 0)
+
+        preferences.resetHotkey(for: .leftHalf)
+        let restored = preferences.hotkey(for: .leftHalf)
+        XCTAssertEqual(restored.modifiers, SnapAction.leftHalf.defaultHotkey.modifiers)
+        XCTAssertEqual(restored.keyCode, SnapAction.leftHalf.defaultHotkey.keyCode)
+        XCTAssertNil(preferences.customHotkey(for: .leftHalf))
     }
 }

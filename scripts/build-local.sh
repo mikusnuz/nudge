@@ -9,10 +9,21 @@ APP_NAME="NudgeLocal"
 
 cd "$PROJECT_DIR"
 
+require_full_xcode() {
+  local dev_path
+  dev_path="$(xcode-select -p 2>/dev/null || true)"
+  if [[ "$dev_path" != *"Xcode.app"* ]]; then
+    echo "FAIL: Full Xcode is required. Install Xcode and run: sudo xcode-select -s /Applications/Xcode.app/Contents/Developer" >&2
+    exit 1
+  fi
+}
+
 if ! command -v xcodebuild >/dev/null 2>&1; then
-  echo "error: xcodebuild not found. Install Xcode command line tools." >&2
+  echo "error: xcodebuild not found. Install full Xcode." >&2
   exit 1
 fi
+
+require_full_xcode
 
 if ! command -v xcodegen >/dev/null 2>&1; then
   if command -v brew >/dev/null 2>&1; then

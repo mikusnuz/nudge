@@ -114,6 +114,12 @@ final class PreferencesWindow: NSWindowController {
                 UserPreferences.shared.setCustomHotkey(for: action, modifiers: modifiers, keyCode: keyCode)
                 HotkeyManager.shared.reloadHotkeys()
             }
+            recorder.onCleared = {
+                UserPreferences.shared.resetHotkey(for: action)
+                HotkeyManager.shared.reloadHotkeys()
+                let hotkey = action.defaultHotkey
+                recorder.setShortcut(modifiers: hotkey.modifiers, keyCode: hotkey.keyCode)
+            }
             contentView.addSubview(recorder)
 
             let resetBtn = NSButton(title: "Reset", target: nil, action: nil)
@@ -145,6 +151,7 @@ final class PreferencesWindow: NSWindowController {
 
         customSizeWidthField = NSTextField(string: String(Int(size.width)))
         customSizeWidthField.frame = NSRect(x: 90, y: 185, width: 80, height: 24)
+        customSizeWidthField.delegate = self
         customSizeWidthField.target = self
         customSizeWidthField.action = #selector(customSizeFieldChanged(_:))
         view.addSubview(customSizeWidthField)
@@ -155,6 +162,7 @@ final class PreferencesWindow: NSWindowController {
 
         customSizeHeightField = NSTextField(string: String(Int(size.height)))
         customSizeHeightField.frame = NSRect(x: 260, y: 185, width: 80, height: 24)
+        customSizeHeightField.delegate = self
         customSizeHeightField.target = self
         customSizeHeightField.action = #selector(customSizeFieldChanged(_:))
         view.addSubview(customSizeHeightField)
@@ -198,25 +206,24 @@ final class PreferencesWindow: NSWindowController {
     }
 
     @objc private func customSizeFieldChanged(_ sender: NSTextField) {
-        let width = parseDimension(
+        persistCustomSizeDimensions()
+    }
+
+    private func persistCustomSizeDimensions() {
+        let current = UserPreferences.shared.customWindowSize
+        let width = CustomWindowSize.normalizedDimension(
             customSizeWidthField.stringValue,
-            fallback: UserPreferences.shared.customWindowSize.width,
+            fallback: current.width,
             minimum: CustomWindowSize.minimumWidth
         )
-        let height = parseDimension(
+        let height = CustomWindowSize.normalizedDimension(
             customSizeHeightField.stringValue,
-            fallback: UserPreferences.shared.customWindowSize.height,
+            fallback: current.height,
             minimum: CustomWindowSize.minimumHeight
         )
         customSizeWidthField.stringValue = String(Int(width))
         customSizeHeightField.stringValue = String(Int(height))
         UserPreferences.shared.customWindowSize = CustomWindowSize(width: width, height: height)
-    }
-
-    private func parseDimension(_ text: String, fallback: CGFloat, minimum: CGFloat) -> CGFloat {
-        let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard let value = Int(trimmed) else { return fallback }
-        return CGFloat(max(value, Int(minimum)))
     }
 
     @objc private func resetCustomSizeSettings() {
@@ -244,5 +251,13 @@ final class PreferencesWindow: NSWindowController {
                 break
             }
         }
+    }
+}
+
+extension PreferencesWindow: NSTextFieldDelegate {
+    func controlTextDidEndEditing(_ obj: Notification) {
+        guard let field = obj.object as? NSTextField,
+              field === customSizeWidthField || field === customSizeHeightField else { return }
+        persistCustomSizeDimensions()
     }
 }

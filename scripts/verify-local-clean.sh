@@ -8,6 +8,15 @@ APP_PATH="$PROJECT_DIR/dist/NudgeLocal.app"
 
 cd "$PROJECT_DIR"
 
+require_full_xcode() {
+  local dev_path
+  dev_path="$(xcode-select -p 2>/dev/null || true)"
+  if [[ "$dev_path" != *"Xcode.app"* ]]; then
+    echo "FAIL: Full Xcode is required. Install Xcode and run: sudo xcode-select -s /Applications/Xcode.app/Contents/Developer" >&2
+    exit 1
+  fi
+}
+
 echo "==> Source privacy checks..."
 fail=0
 check_absent() {
@@ -47,6 +56,8 @@ if ! command -v xcodegen >/dev/null 2>&1; then
   fi
 fi
 
+require_full_xcode
+
 echo "==> xcodegen generate..."
 xcodegen generate
 
@@ -66,7 +77,6 @@ BUILT_APP="$DERIVED_DATA/Build/Products/Release/NudgeLocal.app"
 cp -R "$BUILT_APP" "$APP_PATH"
 
 echo "==> xcodebuild test..."
-set +e
 xcodebuild \
   -project "$PROJECT_DIR/Nudge.xcodeproj" \
   -scheme Nudge \
@@ -75,14 +85,9 @@ xcodebuild \
   CODE_SIGN_IDENTITY="-" \
   DEVELOPMENT_TEAM="" \
   CODE_SIGN_STYLE=Manual \
-  test 2>&1 | tee /tmp/nudge-local-test.log
-test_status=${PIPESTATUS[0]}
-set -e
-if [[ "$test_status" -ne 0 ]]; then
-  echo "WARN: xcodebuild test exited with status $test_status (see /tmp/nudge-local-test.log)"
-else
-  echo "OK: tests passed"
-fi
+  test
+
+echo "OK: tests passed"
 
 echo "==> codesign inspection..."
 codesign -dv --verbose=4 "$APP_PATH" 2>&1 | sed -n '1,12p'

@@ -8,6 +8,28 @@ final class CustomWindowSizeTests: XCTestCase {
         XCTAssertEqual(CustomWindowSize.defaultSize.height, 800)
     }
 
+    func testNormalizedDimensionUsesFallbackForEmptyOrInvalid() {
+        XCTAssertEqual(
+            CustomWindowSize.normalizedDimension("", fallback: 900, minimum: 320),
+            900
+        )
+        XCTAssertEqual(
+            CustomWindowSize.normalizedDimension("abc", fallback: 800, minimum: 320),
+            800
+        )
+    }
+
+    func testNormalizedDimensionEnforcesMinimum() {
+        XCTAssertEqual(
+            CustomWindowSize.normalizedDimension("100", fallback: 800, minimum: 320),
+            320
+        )
+        XCTAssertEqual(
+            CustomWindowSize.normalizedDimension("  640  ", fallback: 800, minimum: 240),
+            640
+        )
+    }
+
     func testMinimumValidation() {
         let tooSmall = CustomWindowSize(width: 100, height: 100)
         XCTAssertFalse(tooSmall.isValid)

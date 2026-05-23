@@ -13,6 +13,13 @@ struct CustomWindowSize: Codable, Equatable {
         width >= Self.minimumWidth && height >= Self.minimumHeight
     }
 
+    /// Parses a dimension string; empty/invalid values use fallback, then enforces minimum.
+    static func normalizedDimension(_ text: String, fallback: CGFloat, minimum: CGFloat) -> CGFloat {
+        let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard let value = Int(trimmed) else { return fallback }
+        return CGFloat(max(value, Int(minimum)))
+    }
+
     /// Centered frame in AppKit coordinates, clamped to the screen visible area.
     static func centeredFrame(size: CGSize, on screen: NSScreen) -> CGRect {
         let visible = screen.visibleFrame
