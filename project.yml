@@ -53,5 +53,7 @@ targets:
       - target: Nudge
     settings:
       base:
+        GENERATE_INFOPLIST_FILE: true
+        INFOPLIST_FILE: ""
         TEST_HOST: "$(BUILT_PRODUCTS_DIR)/Nudge.app/Contents/MacOS/Nudge"
         BUNDLE_LOADER: "$(TEST_HOST)"

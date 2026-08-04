@@ -5,18 +5,12 @@ final class DragSnapManager {
 
     private var eventTap: CFMachPort?
     private var runLoopSource: CFRunLoopSource?
-    private var isDraggingWindow = false
-    private var isTitleBarDrag = false
-    private var dragStartWindowPosition: CGPoint?
-    private var dragStartCursorPosition: CGPoint?
+    private var gestureState = DragGestureState()
     private var currentSnapAction: SnapAction?
     private var draggedWindow: AXUIElement?
-    private var dragEventCount = 0
-    private var didRestoreFromSnap = false
 
     private let edgeThreshold: CGFloat = 100
     private let cornerRadius: CGFloat = 200
-    private let titleBarHeight: CGFloat = 40
 
     func start() {
         guard UserPreferences.shared.dragSnapEnabled else { return }
@@ -57,70 +51,67 @@ final class DragSnapManager {
     }
 
     private func handleDrag(cursorPosition: CGPoint) {
-        if !isDraggingWindow {
+        if !gestureState.isActive {
             guard let window = WindowManager.shared.getFocusedWindow(),
                   let windowPos = WindowManager.shared.getPosition(of: window),
                   let windowSize = WindowManager.shared.getSize(of: window) else { return }
 
-            // Check if drag started on the title bar (top ~40px of window)
-            // CG coordinates: window top = windowPos.y, title bar = windowPos.y to windowPos.y + 40
-            let cursorRelativeY = cursorPosition.y - windowPos.y
-            isTitleBarDrag = cursorRelativeY >= 0 && cursorRelativeY <= titleBarHeight
-                && cursorPosition.x >= windowPos.x && cursorPosition.x <= windowPos.x + windowSize.width
+            var windowPID: pid_t = 0
+            guard AXUIElementGetPid(window, &windowPID) == .success else { return }
 
-            dragStartWindowPosition = windowPos
-            dragStartCursorPosition = cursorPosition
+            let isCandidate = DragGestureState.isWindowDragCandidate(
+                point: cursorPosition,
+                windowPosition: windowPos,
+                windowSize: windowSize,
+                windowPID: windowPID,
+                topmostWindowPID: topmostWindowOwnerPID(at: cursorPosition)
+            )
+
+            gestureState.begin(
+                isCandidate: isCandidate,
+                cursorPosition: cursorPosition,
+                windowPosition: windowPos
+            )
             draggedWindow = window
-            isDraggingWindow = true
-            dragEventCount = 0
-            didRestoreFromSnap = false
+            currentSnapAction = nil
             return
         }
 
-        dragEventCount += 1
+        // Ignore the entire gesture when it did not begin in the window title bar.
+        // Keeping the drag state until mouse-up prevents a screenshot or file drag
+        // from being reconsidered as a window drag as it crosses the screen.
+        guard gestureState.isCandidate,
+              let window = draggedWindow,
+              let currentWindowPosition = WindowManager.shared.getPosition(of: window) else { return }
 
-        guard let startCursorPos = dragStartCursorPosition else {
-            resetDragState()
-            return
-        }
-
-        let cursorDelta = hypot(cursorPosition.x - startCursorPos.x, cursorPosition.y - startCursorPos.y)
-
-        // Wait until cursor moves at least 5px before doing anything
-        if cursorDelta < 5 { return }
-
-        // On first significant movement, verify it's a window drag
-        if dragEventCount <= 5 {
-            guard let window = draggedWindow,
-                  let currentWindowPos = WindowManager.shared.getPosition(of: window),
-                  let startWindowPos = dragStartWindowPosition else {
-                resetDragState()
-                return
-            }
-            let windowDelta = hypot(currentWindowPos.x - startWindowPos.x, currentWindowPos.y - startWindowPos.y)
-            // If cursor moved 30px+ but window didn't move, it's not a window drag
-            if cursorDelta > 30 && windowDelta < 5 {
-                resetDragState()
-                return
-            }
-        }
-
-        // Restore from snap — only after cursor moves 20px+ and only from title bar
-        if !didRestoreFromSnap && isTitleBarDrag && cursorDelta > 50 {
-            didRestoreFromSnap = true
-            guard let window = draggedWindow else { return }
-            let cursor = cursorPosition
+        let decision = gestureState.update(
+            cursorPosition: cursorPosition,
+            currentWindowPosition: currentWindowPosition
+        ) {
             if WindowManager.shared.hasPreviousFrame(for: window) {
-                DispatchQueue.main.async {
-                    WindowManager.shared.restoreWindowAtCursor(window, cursorCG: cursor)
-                }
-                return
-            } else if WindowManager.shared.isWindowMaximized(window) {
-                DispatchQueue.main.async {
-                    WindowManager.shared.restoreFromMaximized(window, cursorCG: cursor)
-                }
-                return
+                return .previousFrame
             }
+            if WindowManager.shared.isWindowMaximized(window) {
+                return .maximized
+            }
+            return nil
+        }
+
+        switch decision {
+        case .ignore, .wait:
+            return
+        case .restore(.previousFrame):
+            DispatchQueue.main.async {
+                WindowManager.shared.restoreWindowAtCursor(window, cursorCG: cursorPosition)
+            }
+            return
+        case .restore(.maximized):
+            DispatchQueue.main.async {
+                WindowManager.shared.restoreFromMaximized(window, cursorCG: cursorPosition)
+            }
+            return
+        case .detectSnapZone:
+            break
         }
 
         let detectedAction = detectSnapZone(cursor: cursorPosition)
@@ -142,7 +133,7 @@ final class DragSnapManager {
     private func handleMouseUp(cursorPosition: CGPoint) {
         let action = currentSnapAction
         let window = draggedWindow
-        let wasDragging = isDraggingWindow
+        let wasDragging = gestureState.isActive
 
         resetDragState()
 
@@ -169,6 +160,34 @@ final class DragSnapManager {
     }
 
     // MARK: - Zone Detection
+
+    private func topmostWindowOwnerPID(at point: CGPoint) -> pid_t? {
+        let windows = CGWindowListCopyWindowInfo(
+            [.optionOnScreenOnly, .excludeDesktopElements],
+            kCGNullWindowID
+        ) as? [[String: Any]] ?? []
+
+        for info in windows {
+            guard let ownerPID = info[kCGWindowOwnerPID as String] as? pid_t,
+                  let bounds = info[kCGWindowBounds as String] as? [String: CGFloat],
+                  let width = bounds["Width"],
+                  let height = bounds["Height"],
+                  width > 0,
+                  height > 0 else { continue }
+
+            let frame = CGRect(
+                x: bounds["X"] ?? 0,
+                y: bounds["Y"] ?? 0,
+                width: width,
+                height: height
+            )
+            if frame.contains(point) {
+                return ownerPID
+            }
+        }
+
+        return nil
+    }
 
     func detectSnapZone(cursor: CGPoint) -> SnapAction? {
         guard let mainScreen = NSScreen.screens.first else { return nil }
@@ -224,13 +243,8 @@ final class DragSnapManager {
     }
 
     private func resetDragState() {
-        isDraggingWindow = false
-        isTitleBarDrag = false
-        dragStartWindowPosition = nil
-        dragStartCursorPosition = nil
+        gestureState.reset()
         currentSnapAction = nil
         draggedWindow = nil
-        dragEventCount = 0
-        didRestoreFromSnap = false
     }
 }

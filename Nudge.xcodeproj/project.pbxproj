@@ -9,6 +9,8 @@
 /* Begin PBXBuildFile section */
 		0E31B07398367CC729EAB9D7 /* WindowManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2BE29C012FD7CBDF9229AEE6 /* WindowManager.swift */; };
 		31E503DAC866BD062AE7B86B /* DragSnapZoneDetectionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7B6D5547BAC8324EC7CE56B8 /* DragSnapZoneDetectionTests.swift */; };
+		27C5C39B11ED4E91829A9BA5 /* DragGestureState.swift in Sources */ = {isa = PBXBuildFile; fileRef = D84A556A0A5B4C04B72E1337 /* DragGestureState.swift */; };
+		3B0A62B9CB7746528E106553 /* DragGestureStateTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9D1987C29A1C45F48BE9CF23 /* DragGestureStateTests.swift */; };
 		4FB18FE439AAA08C6CD76B2E /* SkyLightBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = E4BEBD19D2F27C0A5EE4846F /* SkyLightBridge.swift */; };
 		54843A40C0A5530ADB2BF2BD /* UserPreferences.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FF5452511B5430A6199287E /* UserPreferences.swift */; };
 		5510B0B39D0CEB5E997CCBC3 /* SnapActionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 31FEE976A494EF28079ED9FF /* SnapActionTests.swift */; };
@@ -53,6 +55,8 @@
 		61655849A25B82399ADF40FB /* FileLog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileLog.swift; sourceTree = "<group>"; };
 		7405730654BA450CB29B76DC /* Nudge.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Nudge.entitlements; sourceTree = "<group>"; };
 		7B6D5547BAC8324EC7CE56B8 /* DragSnapZoneDetectionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DragSnapZoneDetectionTests.swift; sourceTree = "<group>"; };
+		D84A556A0A5B4C04B72E1337 /* DragGestureState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DragGestureState.swift; sourceTree = "<group>"; };
+		9D1987C29A1C45F48BE9CF23 /* DragGestureStateTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DragGestureStateTests.swift; sourceTree = "<group>"; };
 		7C37AB5A2D0E748A35AC93CE /* SnapOverlayWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SnapOverlayWindow.swift; sourceTree = "<group>"; };
 		811D56577D6C19F75C04089C /* Analytics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Analytics.swift; sourceTree = "<group>"; };
 		9B2EE831E6AC17D70395D458 /* KeyRecorderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyRecorderView.swift; sourceTree = "<group>"; };
@@ -74,6 +78,7 @@
 		340B85688A3E21AFC6440EB1 /* NudgeTests */ = {
 			isa = PBXGroup;
 			children = (
+				9D1987C29A1C45F48BE9CF23 /* DragGestureStateTests.swift */,
 				7B6D5547BAC8324EC7CE56B8 /* DragSnapZoneDetectionTests.swift */,
 				31FEE976A494EF28079ED9FF /* SnapActionTests.swift */,
 				E16D4E4EF90EFC59610EE29C /* SnapZoneTests.swift */,
@@ -137,6 +142,7 @@
 		9103B9516CB3EE19A31A02D5 /* Core */ = {
 			isa = PBXGroup;
 			children = (
+				D84A556A0A5B4C04B72E1337 /* DragGestureState.swift */,
 				E88D8B5EAD1EEF756D628ADF /* DragSnapManager.swift */,
 				D94958E79F696A47AFE35453 /* HotkeyManager.swift */,
 				1DDCAA75D7385ECAD476425C /* SnapAction.swift */,
@@ -262,6 +268,7 @@
 				A7D6B80D3E09D0264DE6927D /* Analytics.swift in Sources */,
 				EFA09A06F2C0A8B9EAADBD25 /* AppDelegate.swift in Sources */,
 				AF7E495CC449C994537F5588 /* DisplayHelper.swift in Sources */,
+				27C5C39B11ED4E91829A9BA5 /* DragGestureState.swift in Sources */,
 				71EC31D05E3F050EDC6214D5 /* DragSnapManager.swift in Sources */,
 				E7D19AECD271724EBF00359E /* HotkeyManager.swift in Sources */,
 				968B729F6A1F6B499476E4D8 /* KeyRecorderView.swift in Sources */,
@@ -283,6 +290,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				3B0A62B9CB7746528E106553 /* DragGestureStateTests.swift in Sources */,
 				31E503DAC866BD062AE7B86B /* DragSnapZoneDetectionTests.swift in Sources */,
 				5510B0B39D0CEB5E997CCBC3 /* SnapActionTests.swift in Sources */,
 				909BCD93AFD46C773D5E71DB /* SnapZoneTests.swift in Sources */,
@@ -368,6 +376,8 @@
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
@@ -399,6 +409,8 @@
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
