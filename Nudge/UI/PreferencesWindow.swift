@@ -49,8 +49,21 @@ final class PreferencesWindow: NSWindowController {
         let view = NSView(frame: NSRect(x: 0, y: 0, width: 480, height: 300))
 
         let launchCheckbox = NSButton(checkboxWithTitle: "Launch Nudge at login", target: self, action: #selector(toggleLaunchAtLogin(_:)))
-        launchCheckbox.state = UserPreferences.shared.launchAtLogin ? .on : .off
         launchCheckbox.frame = NSRect(x: 20, y: 240, width: 300, height: 24)
+        if #available(macOS 13.0, *) {
+            let status = SMAppService.mainApp.status
+            let isRequested = status == .enabled || status == .requiresApproval
+            launchCheckbox.state = isRequested ? .on : .off
+            launchCheckbox.toolTip = status == .requiresApproval
+                ? "Allow Nudge in System Settings → General → Login Items."
+                : nil
+            UserPreferences.shared.launchAtLogin = isRequested
+        } else {
+            launchCheckbox.state = .off
+            launchCheckbox.isEnabled = false
+            launchCheckbox.toolTip = "Launch at login requires macOS 13 or later."
+            UserPreferences.shared.launchAtLogin = false
+        }
         view.addSubview(launchCheckbox)
 
         let dragSnapCheckbox = NSButton(checkboxWithTitle: "Enable drag-snap (drag windows to screen edges)", target: self, action: #selector(toggleDragSnap(_:)))
@@ -63,11 +76,30 @@ final class PreferencesWindow: NSWindowController {
 
     @objc private func toggleLaunchAtLogin(_ sender: NSButton) {
         let enabled = sender.state == .on
-        UserPreferences.shared.launchAtLogin = enabled
         if #available(macOS 13.0, *) {
             do {
                 if enabled { try SMAppService.mainApp.register() } else { try SMAppService.mainApp.unregister() }
-            } catch { NSLog("Failed to update login item: \(error)") }
+                UserPreferences.shared.launchAtLogin = enabled
+                if enabled, SMAppService.mainApp.status == .requiresApproval {
+                    let alert = NSAlert()
+                    alert.messageText = "Login Item Approval Required"
+                    alert.informativeText = "Allow Nudge in System Settings → General → Login Items."
+                    alert.alertStyle = .informational
+                    alert.runModal()
+                }
+            } catch {
+                let actualStatus = SMAppService.mainApp.status
+                let isRequested = actualStatus == .enabled || actualStatus == .requiresApproval
+                sender.state = isRequested ? .on : .off
+                UserPreferences.shared.launchAtLogin = isRequested
+
+                let alert = NSAlert(error: error)
+                alert.messageText = "Could Not Update Login Item"
+                alert.runModal()
+            }
+        } else {
+            sender.state = .off
+            UserPreferences.shared.launchAtLogin = false
         }
     }
 
@@ -96,7 +128,11 @@ final class PreferencesWindow: NSWindowController {
             let hotkey = UserPreferences.shared.hotkey(for: action)
             recorder.setShortcut(modifiers: hotkey.modifiers, keyCode: hotkey.keyCode)
             recorder.onRecorded = { modifiers, keyCode in
-                UserPreferences.shared.setCustomHotkey(for: action, modifiers: modifiers, keyCode: keyCode)
+                if modifiers == 0 || keyCode == 0 {
+                    UserPreferences.shared.disableHotkey(for: action)
+                } else {
+                    UserPreferences.shared.setCustomHotkey(for: action, modifiers: modifiers, keyCode: keyCode)
+                }
                 HotkeyManager.shared.reloadHotkeys()
             }
             contentView.addSubview(recorder)

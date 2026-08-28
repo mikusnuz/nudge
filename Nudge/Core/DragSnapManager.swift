@@ -8,46 +8,82 @@ final class DragSnapManager {
     private var gestureState = DragGestureState()
     private var currentSnapAction: SnapAction?
     private var draggedWindow: AXUIElement?
+    private var pendingDragPosition: CGPoint?
+    private var dragUpdateScheduled = false
 
     private let edgeThreshold: CGFloat = 100
     private let cornerRadius: CGFloat = 200
 
     func start() {
         guard UserPreferences.shared.dragSnapEnabled else { return }
+        guard eventTap == nil else { return }
         let mask: CGEventMask = (1 << CGEventType.leftMouseDragged.rawValue) |
                                  (1 << CGEventType.leftMouseUp.rawValue)
         eventTap = CGEvent.tapCreate(
             tap: .cghidEventTap, place: .headInsertEventTap, options: .listenOnly,
             eventsOfInterest: mask,
             callback: { _, type, event, _ -> Unmanaged<CGEvent>? in
-                DragSnapManager.shared.handleEvent(type: type, event: event)
+                DragSnapManager.shared.enqueueEvent(type: type, cursorPosition: event.location)
                 return Unmanaged.passUnretained(event)
             }, userInfo: nil
         )
         guard let eventTap = eventTap else { return }
         runLoopSource = CFMachPortCreateRunLoopSource(nil, eventTap, 0)
-        CFRunLoopAddSource(CFRunLoopGetCurrent(), runLoopSource, .commonModes)
+        CFRunLoopAddSource(CFRunLoopGetMain(), runLoopSource, .commonModes)
         CGEvent.tapEnable(tap: eventTap, enable: true)
     }
 
     func stop() {
         if let eventTap = eventTap { CGEvent.tapEnable(tap: eventTap, enable: false) }
-        if let source = runLoopSource { CFRunLoopRemoveSource(CFRunLoopGetCurrent(), source, .commonModes) }
+        if let source = runLoopSource { CFRunLoopRemoveSource(CFRunLoopGetMain(), source, .commonModes) }
+        resetDragState()
+        pendingDragPosition = nil
+        dragUpdateScheduled = false
         eventTap = nil
         runLoopSource = nil
     }
 
     func reload() { stop(); start() }
 
-    private func handleEvent(type: CGEventType, event: CGEvent) {
-        let cursorPosition = event.location
+    private func enqueueEvent(type: CGEventType, cursorPosition: CGPoint) {
+        if Self.isEventTapDisabled(type) {
+            if let eventTap = eventTap {
+                CGEvent.tapEnable(tap: eventTap, enable: true)
+            }
+            resetDragState()
+            pendingDragPosition = nil
+            dragUpdateScheduled = false
+            DispatchQueue.main.async { SnapOverlayWindow.shared.hideOverlay() }
+            return
+        }
+
         switch type {
         case .leftMouseDragged:
-            handleDrag(cursorPosition: cursorPosition)
+            pendingDragPosition = cursorPosition
+            guard !dragUpdateScheduled else { return }
+            dragUpdateScheduled = true
+            DispatchQueue.main.async { [weak self] in
+                guard let self else { return }
+                self.dragUpdateScheduled = false
+                guard let latestPosition = self.pendingDragPosition else { return }
+                self.pendingDragPosition = nil
+                self.handleDrag(cursorPosition: latestPosition)
+            }
         case .leftMouseUp:
-            handleMouseUp(cursorPosition: cursorPosition)
+            DispatchQueue.main.async { [weak self] in
+                guard let self else { return }
+                if let latestPosition = self.pendingDragPosition {
+                    self.pendingDragPosition = nil
+                    self.handleDrag(cursorPosition: latestPosition)
+                }
+                self.handleMouseUp(cursorPosition: cursorPosition)
+            }
         default: break
         }
+    }
+
+    static func isEventTapDisabled(_ type: CGEventType) -> Bool {
+        type == .tapDisabledByTimeout || type == .tapDisabledByUserInput
     }
 
     private func handleDrag(cursorPosition: CGPoint) {
@@ -147,9 +183,7 @@ final class DragSnapManager {
         }
 
         if let targetFrame = SnapZone.frame(for: action, on: screen) {
-            let mainHeight = NSScreen.screens.first?.frame.height ?? 0
-            let cgFrame = CGRect(x: targetFrame.minX, y: mainHeight - targetFrame.maxY,
-                                 width: targetFrame.width, height: targetFrame.height)
+            let cgFrame = DisplayHelper.shared.cgFrame(fromAppKitFrame: targetFrame)
             DispatchQueue.main.async {
                 WindowManager.shared.move(window: window, to: cgFrame)
                 SnapOverlayWindow.shared.hideOverlay()
@@ -190,9 +224,7 @@ final class DragSnapManager {
     }
 
     func detectSnapZone(cursor: CGPoint) -> SnapAction? {
-        guard let mainScreen = NSScreen.screens.first else { return nil }
-        let mainHeight = mainScreen.frame.height
-        let nsCursor = CGPoint(x: cursor.x, y: mainHeight - cursor.y)
+        let nsCursor = DisplayHelper.shared.appKitPoint(fromCGPoint: cursor)
 
         guard let screen = screenForNSPoint(nsCursor) else { return nil }
         let frame = screen.frame
@@ -228,9 +260,7 @@ final class DragSnapManager {
     }
 
     private func screenForCursor(_ cgPoint: CGPoint) -> NSScreen? {
-        guard let mainScreen = NSScreen.screens.first else { return nil }
-        let nsPoint = CGPoint(x: cgPoint.x, y: mainScreen.frame.height - cgPoint.y)
-        return screenForNSPoint(nsPoint)
+        DisplayHelper.shared.screen(at: cgPoint)
     }
 
     private func screenForNSPoint(_ nsPoint: CGPoint) -> NSScreen? {

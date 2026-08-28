@@ -5,7 +5,7 @@ enum Analytics {
     private static let clientId = "efe540d4-26a3-47a3-a816-bdc93b0ccd56"
 
     static func track(_ name: String, properties: [String: String] = [:]) {
-        var body: [String: Any] = [
+        let body: [String: Any] = [
             "type": "track",
             "payload": [
                 "name": name,

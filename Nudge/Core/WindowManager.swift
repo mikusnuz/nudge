@@ -5,10 +5,40 @@ import os.log
 private let log = OSLog(subsystem: "run.nudge.app", category: "WindowManager")
 private let kAXEnhancedUserInterface = "AXEnhancedUserInterface" as CFString
 
+struct WindowFrameHistory {
+    private let capacity: Int
+    private var frames: [String: CGRect] = [:]
+    private var insertionOrder: [String] = []
+
+    init(capacity: Int) {
+        self.capacity = max(1, capacity)
+    }
+
+    func frame(for windowID: String) -> CGRect? {
+        frames[windowID]
+    }
+
+    mutating func remember(_ frame: CGRect, for windowID: String) {
+        guard frames[windowID] == nil else { return }
+        frames[windowID] = frame
+        insertionOrder.append(windowID)
+
+        while insertionOrder.count > capacity {
+            let expiredID = insertionOrder.removeFirst()
+            frames.removeValue(forKey: expiredID)
+        }
+    }
+
+    mutating func forget(windowID: String) {
+        frames.removeValue(forKey: windowID)
+        insertionOrder.removeAll { $0 == windowID }
+    }
+}
+
 final class WindowManager {
     static let shared = WindowManager()
 
-    private var previousFrames: [String: CGRect] = [:]
+    private var frameHistory = WindowFrameHistory(capacity: 128)
     private var lastSnapAction: (windowID: String, action: SnapAction, screen: NSScreen)?
 
     // MARK: - Get Focused Window
@@ -22,10 +52,9 @@ final class WindowManager {
         var focusedApp: AnyObject?
         let appResult = AXUIElementCopyAttributeValue(systemWide, kAXFocusedApplicationAttribute as CFString, &focusedApp)
 
-        if appResult == .success, let app = focusedApp {
-            let axApp = app as! AXUIElement
+        if appResult == .success, let axApp = axElement(from: focusedApp) {
             var p: pid_t = 0
-            AXUIElementGetPid(axApp, &p)
+            guard AXUIElementGetPid(axApp, &p) == .success else { return nil }
             pid = p
             appElement = axApp
         } else if let frontApp = NSWorkspace.shared.frontmostApplication {
@@ -54,7 +83,7 @@ final class WindowManager {
 
         // Step 4: Use CGWindowList to find the topmost on-screen window for this PID,
         //         then match it to an AX window by position
-        if let window = windowViaCGWindowList(pid: pid, appElement: appElement, appName: appName) {
+        if let window = windowViaCGWindowList(pid: pid, appName: appName) {
             return window
         }
 
@@ -67,13 +96,13 @@ final class WindowManager {
         // focusedWindow
         var fw: AnyObject?
         if AXUIElementCopyAttributeValue(appElement, kAXFocusedWindowAttribute as CFString, &fw) == .success,
-           let w = fw as! AXUIElement?, getPosition(of: w) != nil {
+           let w = axElement(from: fw), getPosition(of: w) != nil {
             return w
         }
         // mainWindow
         var mw: AnyObject?
         if AXUIElementCopyAttributeValue(appElement, kAXMainWindowAttribute as CFString, &mw) == .success,
-           let w = mw as! AXUIElement?, getPosition(of: w) != nil {
+           let w = axElement(from: mw), getPosition(of: w) != nil {
             return w
         }
         // walk windows array
@@ -91,7 +120,7 @@ final class WindowManager {
 
     /// Use CGWindowListCopyWindowInfo to find the topmost window for a PID,
     /// then match its bounds against AX windows to return the correct AXUIElement
-    private func windowViaCGWindowList(pid: pid_t, appElement: AXUIElement, appName: String) -> AXUIElement? {
+    private func windowViaCGWindowList(pid: pid_t, appName: String) -> AXUIElement? {
         let allWindows = CGWindowListCopyWindowInfo([.optionOnScreenOnly, .excludeDesktopElements], kCGNullWindowID) as? [[String: Any]] ?? []
 
         // Find the topmost (first in z-order) normal window for this PID
@@ -148,42 +177,52 @@ final class WindowManager {
 
     func getPosition(of window: AXUIElement) -> CGPoint? {
         var value: AnyObject?
-        guard AXUIElementCopyAttributeValue(window, kAXPositionAttribute as CFString, &value) == .success else { return nil }
+        guard AXUIElementCopyAttributeValue(window, kAXPositionAttribute as CFString, &value) == .success,
+              let axValue = axValue(from: value),
+              AXValueGetType(axValue) == .cgPoint else { return nil }
         var point = CGPoint.zero
-        AXValueGetValue(value as! AXValue, .cgPoint, &point)
-        return point
+        return AXValueGetValue(axValue, .cgPoint, &point) ? point : nil
     }
 
     func getSize(of window: AXUIElement) -> CGSize? {
         var value: AnyObject?
-        guard AXUIElementCopyAttributeValue(window, kAXSizeAttribute as CFString, &value) == .success else { return nil }
+        guard AXUIElementCopyAttributeValue(window, kAXSizeAttribute as CFString, &value) == .success,
+              let axValue = axValue(from: value),
+              AXValueGetType(axValue) == .cgSize else { return nil }
         var size = CGSize.zero
-        AXValueGetValue(value as! AXValue, .cgSize, &size)
-        return size
+        return AXValueGetValue(axValue, .cgSize, &size) ? size : nil
     }
 
-    func setPosition(of window: AXUIElement, to point: CGPoint) {
+    @discardableResult
+    func setPosition(of window: AXUIElement, to point: CGPoint) -> Bool {
         var p = point
-        let value = AXValueCreate(.cgPoint, &p)!
-        AXUIElementSetAttributeValue(window, kAXPositionAttribute as CFString, value)
+        guard let value = AXValueCreate(.cgPoint, &p) else { return false }
+        return AXUIElementSetAttributeValue(window, kAXPositionAttribute as CFString, value) == .success
     }
 
-    func setSize(of window: AXUIElement, to size: CGSize) {
+    @discardableResult
+    func setSize(of window: AXUIElement, to size: CGSize) -> Bool {
         var s = size
-        let value = AXValueCreate(.cgSize, &s)!
-        AXUIElementSetAttributeValue(window, kAXSizeAttribute as CFString, value)
+        guard let value = AXValueCreate(.cgSize, &s) else { return false }
+        return AXUIElementSetAttributeValue(window, kAXSizeAttribute as CFString, value) == .success
     }
 
     // MARK: - Move Window to Frame
 
-    func move(window: AXUIElement, to frame: CGRect) {
-        if let currentFrame = getFrame(of: window),
-           let windowID = getWindowID(of: window) {
-            previousFrames[windowID] = currentFrame
-        }
+    @discardableResult
+    func move(window: AXUIElement, to frame: CGRect) -> Bool {
+        let currentFrame = getFrame(of: window)
+        let windowID = getWindowID(of: window)
         disableEnhancedUI(for: window)
-        setPosition(of: window, to: frame.origin)
-        setSize(of: window, to: frame.size)
+        let resized = setSize(of: window, to: frame.size)
+        let positioned = setPosition(of: window, to: frame.origin)
+        if (resized || positioned), let currentFrame, let windowID {
+            rememberPreviousFrame(currentFrame, for: windowID)
+        }
+        if !resized || !positioned {
+            FileLog.write("move: position=\(positioned) size=\(resized)")
+        }
+        return resized && positioned
     }
 
     /// Disable AXEnhancedUserInterface on the app — Chrome/Chromium enables this
@@ -202,21 +241,25 @@ final class WindowManager {
 
     func hasPreviousFrame(for window: AXUIElement) -> Bool {
         guard let windowID = getWindowID(of: window) else { return false }
-        return previousFrames[windowID] != nil
+        return frameHistory.frame(for: windowID) != nil
     }
 
     func restoreWindow(_ window: AXUIElement) {
         guard let windowID = getWindowID(of: window),
-              let previousFrame = previousFrames[windowID] else { return }
-        setPosition(of: window, to: previousFrame.origin)
-        setSize(of: window, to: previousFrame.size)
-        previousFrames.removeValue(forKey: windowID)
+              let previousFrame = frameHistory.frame(for: windowID) else { return }
+        let resized = setSize(of: window, to: previousFrame.size)
+        let positioned = setPosition(of: window, to: previousFrame.origin)
+        if resized && positioned {
+            forgetPreviousFrame(for: windowID)
+        } else {
+            FileLog.write("restore: position=\(positioned) size=\(resized)")
+        }
     }
 
     func isWindowMaximized(_ window: AXUIElement) -> Bool {
         guard let frame = getFrame(of: window) else { return false }
         let screen = DisplayHelper.shared.currentScreen(for: frame)
-        let visibleCG = convertToCG(nsFrame: screen.visibleFrame, screen: screen)
+        let visibleCG = convertToCG(nsFrame: screen.visibleFrame)
         return abs(frame.width - visibleCG.width) < 20 &&
                abs(frame.height - visibleCG.height) < 20
     }
@@ -233,23 +276,35 @@ final class WindowManager {
             cgX = cursor.x - newWidth / 2
             cgY = cursor.y
         } else {
-            guard let mainScreen = NSScreen.screens.first else { return }
             cgX = visible.minX + (visible.width - newWidth) / 2
-            cgY = mainScreen.frame.height - (visible.minY + (visible.height - newHeight) / 2) - newHeight
+            let centeredFrame = CGRect(
+                x: cgX,
+                y: visible.minY + (visible.height - newHeight) / 2,
+                width: newWidth,
+                height: newHeight
+            )
+            cgY = convertToCG(nsFrame: centeredFrame).minY
         }
-        setSize(of: window, to: CGSize(width: newWidth, height: newHeight))
-        setPosition(of: window, to: CGPoint(x: cgX, y: cgY))
+        let resized = setSize(of: window, to: CGSize(width: newWidth, height: newHeight))
+        let positioned = setPosition(of: window, to: CGPoint(x: cgX, y: cgY))
+        if !resized || !positioned {
+            FileLog.write("restoreFromMaximized: position=\(positioned) size=\(resized)")
+        }
     }
 
     func restoreWindowAtCursor(_ window: AXUIElement, cursorCG: CGPoint) {
         guard let windowID = getWindowID(of: window),
-              let previousFrame = previousFrames[windowID] else { return }
+              let previousFrame = frameHistory.frame(for: windowID) else { return }
         let prevSize = previousFrame.size
         let cgX = cursorCG.x - prevSize.width / 2
         let cgY = cursorCG.y
-        setPosition(of: window, to: CGPoint(x: cgX, y: cgY))
-        setSize(of: window, to: prevSize)
-        previousFrames.removeValue(forKey: windowID)
+        let resized = setSize(of: window, to: prevSize)
+        let positioned = setPosition(of: window, to: CGPoint(x: cgX, y: cgY))
+        if resized && positioned {
+            forgetPreviousFrame(for: windowID)
+        } else {
+            FileLog.write("restoreAtCursor: position=\(positioned) size=\(resized)")
+        }
     }
 
     // MARK: - Snap Actions
@@ -261,55 +316,16 @@ final class WindowManager {
             return
         }
 
-        // Fallback: SkyLight private API for apps that don't expose AX windows
-        // (e.g., Claude, some Electron apps)
-        FileLog.write("performAction(\(action.rawValue)): entering SkyLight fallback, available=\(SkyLight.isAvailable)")
-        guard let frontApp = NSWorkspace.shared.frontmostApplication else {
-            FileLog.write("SkyLight: no frontmostApplication")
-            return
-        }
-        let pid = frontApp.processIdentifier
-        let appName = frontApp.localizedName ?? "?"
-        FileLog.write("SkyLight: frontApp=\(appName) pid=\(pid) bundle=\(frontApp.bundleIdentifier ?? "nil")")
-
-        if let bundleID = frontApp.bundleIdentifier,
-           UserPreferences.shared.isAppIgnored(bundleID) {
-            FileLog.write("SkyLight: app is ignored")
-            return
-        }
-
-        if let result = SkyLight.findMainWindowWithBounds(pid: pid) {
-                let wid = result.wid
-                let currentBounds = result.bounds
-                FileLog.write("performAction: SkyLight [\(appName)] wid=\(wid) bounds=\(currentBounds)")
-                let currentScreen = DisplayHelper.shared.currentScreen(for: currentBounds)
-
-                if let targetFrame = SnapZone.frame(for: action, on: currentScreen) {
-                    let cgFrame = convertToCG(nsFrame: targetFrame, screen: currentScreen)
-                    let key = "\(pid)-\(wid)"
-                    previousFrames[key] = currentBounds
-                    let moved = SkyLight.moveWindow(windowID: wid, to: cgFrame.origin)
-                    FileLog.write("SkyLight.moveWindow: \(moved)")
-                    // Also try AX resize via PID-based element
-                    let axApp = AXUIElementCreateApplication(pid)
-                    var fw: AnyObject?
-                    if AXUIElementCopyAttributeValue(axApp, kAXFocusedWindowAttribute as CFString, &fw) == .success,
-                       let axWin = fw as! AXUIElement? {
-                        setSize(of: axWin, to: cgFrame.size)
-                    }
-                    return
-                }
-        } else {
-            FileLog.write("performAction: SkyLight findMainWindow failed [\(appName)]")
-        }
-
         FileLog.write("performAction(\(action.rawValue)): no focused window")
         os_log("performAction: no focused window", log: log, type: .error)
     }
 
     private func performActionOnAXWindow(_ window: AXUIElement, action: SnapAction) {
         var pid: pid_t = 0
-        AXUIElementGetPid(window, &pid)
+        guard AXUIElementGetPid(window, &pid) == .success else {
+            FileLog.write("performAction: cannot resolve window PID")
+            return
+        }
         let appName = NSRunningApplication(processIdentifier: pid)?.localizedName ?? "?"
         os_log("performAction: %{public}@ on %{public}@", log: log, type: .info, action.rawValue, appName)
         if let app = NSRunningApplication(processIdentifier: pid),
@@ -349,8 +365,8 @@ final class WindowManager {
         // Check if window is ALREADY at the target snap position on this screen
         let windowID = getWindowID(of: window)
         if let targetFrame = SnapZone.frame(for: action, on: currentScreen) {
-            let cgTarget = convertToCG(nsFrame: targetFrame, screen: currentScreen)
-            let exactMatch = isFrameMatch(currentFrame, cgTarget)
+            let cgTarget = convertToCG(nsFrame: targetFrame)
+            let exactMatch = Self.framesMatch(currentFrame, cgTarget)
             let repeatMatch = windowID != nil &&
                 lastSnapAction?.windowID == windowID &&
                 lastSnapAction?.action == action &&
@@ -368,7 +384,7 @@ final class WindowManager {
 
         // Normal snap on current screen
         if let targetFrame = SnapZone.frame(for: action, on: currentScreen) {
-            let cgFrame = convertToCG(nsFrame: targetFrame, screen: currentScreen)
+            let cgFrame = convertToCG(nsFrame: targetFrame)
             move(window: window, to: cgFrame)
             if let wid = windowID {
                 lastSnapAction = (windowID: wid, action: action, screen: currentScreen)
@@ -383,7 +399,7 @@ final class WindowManager {
         let screens = NSScreen.screens
         guard screens.count > 1 else { return }
 
-        let direction = cycleDirection(for: action)
+        let direction = Self.cycleDirection(for: action)
         let targetScreen: NSScreen?
         if direction > 0 {
             targetScreen = DisplayHelper.shared.nextScreen(from: screen)
@@ -393,17 +409,17 @@ final class WindowManager {
         guard let nextScreen = targetScreen else { return }
 
         // Mirror the action horizontally when crossing monitors
-        let mirroredAction = mirrorAction(action)
+        let mirroredAction = Self.mirroredAction(action)
 
         if let targetFrame = SnapZone.frame(for: mirroredAction, on: nextScreen) {
-            let cgFrame = convertToCG(nsFrame: targetFrame, screen: nextScreen)
+            let cgFrame = convertToCG(nsFrame: targetFrame)
             move(window: window, to: cgFrame)
         }
     }
 
     /// Mirror an action horizontally (right↔left, keeping top/bottom)
     /// For top/bottom half: keep the same shape on the next monitor
-    private func mirrorAction(_ action: SnapAction) -> SnapAction {
+    static func mirroredAction(_ action: SnapAction) -> SnapAction {
         switch action {
         case .leftHalf: return .rightHalf
         case .rightHalf: return .leftHalf
@@ -424,7 +440,7 @@ final class WindowManager {
 
     /// Right-side actions cycle right, left-side actions cycle left
     /// Bottom half cycles right (like rightHalf), top half cycles left (like leftHalf)
-    private func cycleDirection(for action: SnapAction) -> Int {
+    static func cycleDirection(for action: SnapAction) -> Int {
         switch action {
         case .rightHalf, .topRight, .bottomRight, .rightThird, .rightTwoThirds, .bottomHalf:
             return 1
@@ -436,7 +452,7 @@ final class WindowManager {
     }
 
     /// Check if two frames match (within tolerance)
-    private func isFrameMatch(_ a: CGRect, _ b: CGRect, tolerance: CGFloat = 15) -> Bool {
+    static func framesMatch(_ a: CGRect, _ b: CGRect, tolerance: CGFloat = 15) -> Bool {
         return abs(a.origin.x - b.origin.x) < tolerance &&
                abs(a.origin.y - b.origin.y) < tolerance &&
                abs(a.width - b.width) < tolerance &&
@@ -449,14 +465,19 @@ final class WindowManager {
         guard let size = getSize(of: window) else { return }
         guard let currentFrame = getFrame(of: window) else { return }
 
-        let screenCG = convertToCG(nsFrame: screen.visibleFrame, screen: screen)
+        let screenCG = convertToCG(nsFrame: screen.visibleFrame)
         let cgX = screenCG.minX + (screenCG.width - size.width) / 2
         let cgY = screenCG.minY + (screenCG.height - size.height) / 2
+        let windowID = getWindowID(of: window)
 
-        if let windowID = getWindowID(of: window) {
-            previousFrames[windowID] = currentFrame
+        let positioned = setPosition(of: window, to: CGPoint(x: cgX, y: cgY))
+        if positioned {
+            if let windowID {
+                rememberPreviousFrame(currentFrame, for: windowID)
+            }
+        } else {
+            FileLog.write("center: failed to move window")
         }
-        setPosition(of: window, to: CGPoint(x: cgX, y: cgY))
     }
 
     private func moveToDisplay(window: AXUIElement, from currentScreen: NSScreen, next: Bool) {
@@ -468,11 +489,7 @@ final class WindowManager {
         }
         guard let screen = targetScreen else { return }
         let targetFrame = screen.visibleFrame
-        if let currentFrame = getFrame(of: window),
-           let windowID = getWindowID(of: window) {
-            previousFrames[windowID] = currentFrame
-        }
-        let cgFrame = convertToCG(nsFrame: targetFrame, screen: screen)
+        let cgFrame = convertToCG(nsFrame: targetFrame)
         move(window: window, to: cgFrame)
     }
 
@@ -480,9 +497,9 @@ final class WindowManager {
 
     private func getWindowID(of window: AXUIElement) -> String? {
         var pid: pid_t = 0
-        AXUIElementGetPid(window, &pid)
+        guard AXUIElementGetPid(window, &pid) == .success else { return nil }
         let windowList = CGWindowListCopyWindowInfo([.optionOnScreenOnly], kCGNullWindowID) as? [[String: Any]] ?? []
-        guard let position = getPosition(of: window) else { return "\(pid)-unknown" }
+        guard let position = getPosition(of: window) else { return fallbackWindowID(pid: pid, window: window) }
         for info in windowList {
             guard let wPid = info[kCGWindowOwnerPID as String] as? pid_t,
                   wPid == pid,
@@ -494,15 +511,36 @@ final class WindowManager {
                 return "\(pid)-\(wNumber)"
             }
         }
-        return "\(pid)-unknown"
+        return fallbackWindowID(pid: pid, window: window)
     }
 
     // MARK: - Coordinate Conversion
 
-    func convertToCG(nsFrame: CGRect, screen: NSScreen) -> CGRect {
-        guard let mainScreen = NSScreen.screens.first else { return nsFrame }
-        let mainHeight = mainScreen.frame.height
-        let cgY = mainHeight - nsFrame.maxY
-        return CGRect(x: nsFrame.minX, y: cgY, width: nsFrame.width, height: nsFrame.height)
+    func convertToCG(nsFrame: CGRect) -> CGRect {
+        DisplayHelper.shared.cgFrame(fromAppKitFrame: nsFrame)
+    }
+
+    private func rememberPreviousFrame(_ frame: CGRect, for windowID: String) {
+        frameHistory.remember(frame, for: windowID)
+    }
+
+    private func forgetPreviousFrame(for windowID: String) {
+        frameHistory.forget(windowID: windowID)
+    }
+
+    private func fallbackWindowID(pid: pid_t, window: AXUIElement) -> String {
+        "\(pid)-ax-\(CFHash(window))"
+    }
+
+    private func axElement(from value: AnyObject?) -> AXUIElement? {
+        guard let value,
+              CFGetTypeID(value) == AXUIElementGetTypeID() else { return nil }
+        return unsafeBitCast(value, to: AXUIElement.self)
+    }
+
+    private func axValue(from value: AnyObject?) -> AXValue? {
+        guard let value,
+              CFGetTypeID(value) == AXValueGetTypeID() else { return nil }
+        return unsafeBitCast(value, to: AXValue.self)
     }
 }

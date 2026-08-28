@@ -128,7 +128,6 @@ final class StatusBarController: NSObject, NSMenuDelegate {
 
         // Use attributed title: "Left Half" left-aligned, shortcut right
         let title = action.displayName
-        let fullTitle = "\(title)        \(shortcutText)"
 
         let item = NSMenuItem()
         item.target = self
@@ -183,9 +182,10 @@ final class StatusBarController: NSObject, NSMenuDelegate {
     }
 
     @objc private func showAbout() {
+        let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "Unknown"
         let alert = NSAlert()
         alert.messageText = "Nudge"
-        alert.informativeText = "Version 1.0.0\nA free, open-source macOS window manager.\n\nhttps://github.com/mikusnuz/nudge"
+        alert.informativeText = "Version \(version)\nA free, open-source macOS window manager.\n\nhttps://github.com/mikusnuz/nudge"
         alert.alertStyle = .informational
         alert.addButton(withTitle: "OK")
         NSApp.activate(ignoringOtherApps: true)

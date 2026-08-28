@@ -2,7 +2,11 @@ import Foundation
 
 final class UserPreferences {
     static let shared = UserPreferences()
-    private let defaults = UserDefaults.standard
+    private let defaults: UserDefaults
+
+    init(defaults: UserDefaults = .standard) {
+        self.defaults = defaults
+    }
 
     var launchAtLogin: Bool {
         get { defaults.bool(forKey: "launchAtLogin") }
@@ -26,6 +30,10 @@ final class UserPreferences {
         var dict = defaults.dictionary(forKey: "customShortcuts") as? [String: [String: UInt32]] ?? [:]
         dict[action.rawValue] = ["modifiers": modifiers, "keyCode": keyCode]
         defaults.set(dict, forKey: "customShortcuts")
+    }
+
+    func disableHotkey(for action: SnapAction) {
+        setCustomHotkey(for: action, modifiers: 0, keyCode: 0)
     }
 
     func resetHotkey(for action: SnapAction) {

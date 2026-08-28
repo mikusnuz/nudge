@@ -50,8 +50,9 @@ final class KeyRecorderView: NSView {
     func setShortcut(modifiers: UInt32, keyCode: UInt32) {
         currentModifiers = modifiers
         currentKeyCode = keyCode
-        displayLabel.stringValue = shortcutString(modifiers: modifiers, keyCode: keyCode)
-        clearButton.isHidden = false
+        let isDisabled = modifiers == 0 || keyCode == 0
+        displayLabel.stringValue = isDisabled ? "" : shortcutString(modifiers: modifiers, keyCode: keyCode)
+        clearButton.isHidden = isDisabled
     }
 
     override func mouseDown(with event: NSEvent) {
@@ -66,9 +67,14 @@ final class KeyRecorderView: NSView {
         guard modifiers != 0 else { return }
 
         let keyCode = UInt32(event.keyCode)
+        if modifiers == currentModifiers, keyCode == currentKeyCode {
+            stopRecording()
+            return
+        }
 
         for action in SnapAction.allCases {
             let existing = UserPreferences.shared.hotkey(for: action)
+            guard existing.modifiers != 0, existing.keyCode != 0 else { continue }
             if existing.modifiers == modifiers && existing.keyCode == keyCode {
                 let alert = NSAlert()
                 alert.messageText = "Shortcut Conflict"
@@ -109,11 +115,12 @@ final class KeyRecorderView: NSView {
         HotkeyManager.shared.resume()
     }
 
-    @objc private func clearShortcut() {
+    @objc func clearShortcut() {
         currentModifiers = 0
         currentKeyCode = 0
         displayLabel.stringValue = ""
         clearButton.isHidden = true
+        onRecorded?(0, 0)
     }
 
     private func carbonModifiers(from flags: NSEvent.ModifierFlags) -> UInt32 {

@@ -81,15 +81,20 @@ final class HotkeyManager {
     private func registerAllHotkeys() {
         for action in SnapAction.allCases {
             let hotkey = UserPreferences.shared.hotkey(for: action)
+            guard Self.shouldRegister(modifiers: hotkey.modifiers, keyCode: hotkey.keyCode) else { continue }
             registerHotkey(action: action, modifiers: hotkey.modifiers, keyCode: hotkey.keyCode)
         }
+    }
+
+    static func shouldRegister(modifiers: UInt32, keyCode: UInt32) -> Bool {
+        modifiers != 0 && keyCode != 0
     }
 
     private func registerHotkey(action: SnapAction, modifiers: UInt32, keyCode: UInt32) {
         let id = nextID
         nextID += 1
         actionMap[id] = action
-        var hotkeyID = EventHotKeyID(signature: OSType(0x4E554447), id: id)
+        let hotkeyID = EventHotKeyID(signature: OSType(0x4E554447), id: id)
         var hotkeyRef: EventHotKeyRef?
         let status = RegisterEventHotKey(keyCode, modifiers, hotkeyID, GetApplicationEventTarget(), 0, &hotkeyRef)
         if status == noErr, let ref = hotkeyRef {
